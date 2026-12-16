@@ -2,60 +2,68 @@
 
 Everything runs inside one Colab notebook. No website, no server, no API keys, no paid service.
 
+Public repo: **https://github.com/xmadmaxdx/vectorloom**
+
 **How to use this file:** each `python` block below is one Colab cell. Run the cells one by one, top to bottom. Do not skip the sanity check in Step 3.
 
 ---
-
-## Before Colab (on your laptop, once)
-
-This project is a local folder, not a GitHub repo yet. Zip the folder so you can upload it to Colab.
-
-Windows PowerShell (run from the folder that contains `vectorloom`):
-
-```powershell
-Compress-Archive -Path .\vectorloom -DestinationPath .\vectorloom.zip -Force
-```
-
-macOS / Linux / Git Bash (also from the parent folder):
-
-```bash
-zip -r vectorloom.zip vectorloom -x "vectorloom/.git/*" "vectorloom/outputs/*" "vectorloom/**/__pycache__/*"
-```
-
-The zip should contain a top-level `vectorloom/` folder. Do not zip only the files inside it (if you do, Step 0 still handles it).
 
 ## In Colab
 
 1. Open [colab.research.google.com](https://colab.research.google.com) and create a new notebook.
 2. Click **Runtime -> Change runtime type -> T4 GPU -> Save**.
-3. Click the **Files** icon on the left, then upload `vectorloom.zip` into `/content` (drag and drop it into the file list).
-4. Copy one cell at a time from below, paste it into Colab, and press Shift+Enter. Wait for it to finish before the next one.
+3. Copy one cell at a time from below, paste it into Colab, and press Shift+Enter. Wait for it to finish before the next one.
+4. Step 0 clones the public repo into `/content/vectorloom`. No zip upload is needed.
 
-If Colab disconnects, the `/content` disk resets. Upload `vectorloom.zip` again and rerun from Step 0. Hugging Face model downloads cache again, so the first model load repeats.
+If Colab disconnects, the `/content` disk resets. Rerun Step 0 (it clones or pulls the latest code) and continue. Hugging Face model downloads cache again, so the first model load repeats.
 
 ---
 
 ## Part A - text or sketch to SVG
 
-### Step 0 - unzip the project and enter the folder
+### Step 0 - clone the project and enter the folder
 
 ```python
 %cd /content
-import os, subprocess
-assert os.path.exists("/content/vectorloom.zip"), "Upload vectorloom.zip to /content using the Files panel on the left."
-subprocess.run(["unzip", "-q", "-o", "/content/vectorloom.zip", "-d", "/content"], check=True)
-if not os.path.isfile("/content/vectorloom/requirements.txt"):
-    os.makedirs("/content/vectorloom", exist_ok=True)
-    subprocess.run(["unzip", "-q", "-o", "/content/vectorloom.zip", "-d", "/content/vectorloom"], check=True)
+import os, shutil, subprocess
+REPO_URL = "https://github.com/xmadmaxdx/vectorloom.git"
+if os.path.isdir("/content/vectorloom") and not os.path.isdir("/content/vectorloom/.git"):
+    shutil.rmtree("/content/vectorloom")
+if not os.path.isdir("/content/vectorloom/.git"):
+    subprocess.run(["git", "clone", "-q", REPO_URL, "/content/vectorloom"], check=True)
+else:
+    subprocess.run(["git", "-C", "/content/vectorloom", "pull", "-q", "--ff-only"], check=True)
 %cd /content/vectorloom
 import sys
 if os.getcwd() not in sys.path:
     sys.path.insert(0, os.getcwd())
 print("cwd:", os.getcwd())
 print("files:", sorted(os.listdir(".")))
+print("commit:", subprocess.run(["git", "log", "-1", "--oneline"], capture_output=True, text=True).stdout.strip())
 ```
 
-Expected: `cwd: /content/vectorloom` and files include `vectorloom`, `requirements.txt`, `examples`.
+Expected: `cwd: /content/vectorloom`, files include `vectorloom`, `requirements.txt`, `examples`, and the latest commit line.
+
+### Optional - download the project as a zip instead of git clone
+
+Use this only if Step 0 fails. After this cell, skip Step 0 and continue with Step 1.
+
+```python
+%cd /content
+import os, shutil, subprocess, urllib.request
+zip_path = "/content/vectorloom.zip"
+urllib.request.urlretrieve("https://github.com/xmadmaxdx/vectorloom/archive/refs/heads/main.zip", zip_path)
+if os.path.isdir("/content/vectorloom"):
+    shutil.rmtree("/content/vectorloom")
+subprocess.run(["unzip", "-q", "-o", zip_path, "-d", "/content"], check=True)
+os.rename("/content/vectorloom-main", "/content/vectorloom")
+%cd /content/vectorloom
+import sys
+if os.getcwd() not in sys.path:
+    sys.path.insert(0, os.getcwd())
+print("zip unpacked to:", os.getcwd())
+print("files:", sorted(os.listdir(".")))
+```
 
 ### Step 1 - check the GPU
 
@@ -371,7 +379,8 @@ print("copied outputs to", dst)
 - **No GPU / `cuda: False`**: Runtime -> Change runtime type -> T4 GPU -> Save. Free Colab gives a T4 only when one is available; try again later if it is busy.
 - **CUDA out of memory in Step 5 or Step 12**: set `IMAGE_SIZE = 640` (must be divisible by 8), keep `GUIDANCE = 1.0`, `STEPS = 4`, and rerun Steps 4-5. With a sketch, try `AssetGenerator(style_lora=STYLE_LORA, low_vram=True, verbose=True)`; it offloads to CPU RAM and is slower, but fits. LoRA + sketch + SDXL is the heaviest combination.
 - **CUDA out of memory in Step 11 (LoRA training)**: restart the runtime, run Steps 0-3 only, then run Steps 10-11 before generating any image. Lower `resolution=448` (or `384`) and `max_steps=250`, `rank=4`.
-- **`vectorloom.zip` not found**: upload it with the Files panel into `/content`, not into Drive unless you mount Drive.
-- **Pip asks for a runtime restart**: click Restart, rerun Step 0 (unzip is safe to repeat), then continue with Step 3.
+- **`git clone` fails or repo not found**: check the Colab internet connection and open https://github.com/xmadmaxdx/vectorloom in a browser. If git is blocked, run the **Optional - download the project as a zip** cell, skip Step 0, and continue with Step 1.
+- **Pip asks for a runtime restart**: click Restart, rerun Step 0 (it clones or pulls the latest code), then continue with Step 3.
+- **Colab disconnected**: rerun Step 0. It clones the repo again or pulls the latest commits. Files in `/content/vectorloom/outputs` are lost unless you downloaded the zip or copied them to Drive.
 - **`renderer: polygon_fallback` in metrics**: CairoSVG did not load in this session; the internal polygon renderer is used for preview and SSIM. The SVG output is unchanged. You can try `%pip install -q cairosvg` and rerun the vectorize cell.
 - **SVG opens in a browser but some editor complains**: the file is standard SVG 1.1 with `fill-rule="evenodd"` paths and no external references.

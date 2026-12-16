@@ -2,6 +2,8 @@
 
 **Text or sketch -> layered SVG game icon + hitbox JSON, in one free Google Colab T4 notebook.**
 
+Public repo: **https://github.com/xmadmaxdx/vectorloom**
+
 No website, no server, no paid API. The whole project runs inside Colab, cell by cell. The start-to-finish run book is [commands.md](commands.md); `vectorloom.ipynb` contains the same cells if you prefer a notebook.
 
 ![sample vectorized potion](examples/sample_output/preview.png)
@@ -50,22 +52,25 @@ Everything is implemented in this repo. It is not a wrapper around one API call:
 | LoRA training (GPU) | `vectorloom/lora.py` | streaming icon dataset, cached VAE latents + cached CLIP embeddings, fp32 SDXL UNet LoRA training with gradient checkpointing and AdamW, diffusers-format LoRA save |
 | Colab UI | `vectorloom/dashboard.py` | ipywidgets sliders (colors, smoothness, background cut, seam), collider toggle, new-seed button, save button |
 | Benchmark | `vectorloom/benchmark.py` | runs 6 prompts on your own T4, writes CSV/JSON summary and per-asset folders |
-| Run book | `commands.md` | one Colab cell per step, from unzip to download, plus troubleshooting |
+| Run book | `commands.md` | one Colab cell per step, from git clone to download, plus troubleshooting |
 
 ---
 
 ## Quick start
 
-1. Zip the `vectorloom` folder (you need a top-level `vectorloom/` folder in the zip).
-2. Open a new Colab notebook, set **Runtime -> Change runtime type -> T4 GPU**.
-3. Upload `vectorloom.zip` to `/content` with the **Files** panel.
-4. Open [commands.md](commands.md) and run the cells one by one.
+1. Open a new Colab notebook and set **Runtime -> Change runtime type -> T4 GPU**.
+2. Open [commands.md](commands.md) and run the cells one by one. Step 0 clones `https://github.com/xmadmaxdx/vectorloom.git` into `/content/vectorloom`.
+3. No zip upload is needed. If git clone fails, use the optional zip-download cell in `commands.md`.
 
 `vectorloom.ipynb` is the same sequence as a notebook. The first GPU run downloads about 8-10 GB of model weights, so allow a few minutes.
+
+Project zip download (same files as the repo): https://github.com/xmadmaxdx/vectorloom/archive/refs/heads/main.zip
 
 ### Local CPU only (no GPU)
 
 ```bash
+git clone https://github.com/xmadmaxdx/vectorloom.git
+cd vectorloom
 python -m pip install -r requirements.txt
 python -m pytest -q
 python -m vectorloom.cli demo --out outputs/demo_potion --colors 6 --tolerance 1.5
@@ -170,6 +175,7 @@ These numbers are for the procedural sample icon, not for an SDXL image. Your di
 
 Tested in this build environment:
 
+- Public repo pushed with full commit history: https://github.com/xmadmaxdx/vectorloom (branch `main`).
 - `python -m pytest -q` -> **12 passed** (geometry, Bezier fit, collider limits, background removal, alpha icons, speckle merging, full sample pipeline, SVG XML checks, export, sketch preprocessing, LoRA image padding).
 - CPU pipeline on `examples/sample_potion.png` end to end; committed outputs in `examples/sample_output/`.
 - Model IDs, files and dataset fields checked against the Hugging Face API on 2026-12-16:
