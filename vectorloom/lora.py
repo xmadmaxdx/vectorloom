@@ -264,14 +264,8 @@ def train_style_lora(
     trainable = [p for p in unet.parameters() if p.requires_grad]
     n_train = sum(p.numel() for p in trainable)
     print(f"      trainable params: {n_train:,}  ({100.0 * n_train / sum(p.numel() for p in unet.parameters()):.2f}% of UNet)")
-    try:
-        from bitsandbytes.optim import AdamW8bit
-
-        optimizer = AdamW8bit(trainable, lr=learning_rate, weight_decay=0.01)
-        print("      optimizer: AdamW8bit")
-    except Exception:
-        optimizer = torch.optim.AdamW(trainable, lr=learning_rate, weight_decay=0.01)
-        print("      optimizer: torch AdamW")
+    optimizer = torch.optim.AdamW(trainable, lr=learning_rate, weight_decay=0.01, betas=(0.9, 0.999))
+    print("      optimizer: AdamW")
 
     def lr_lambda(step):
         if step < warmup_steps:

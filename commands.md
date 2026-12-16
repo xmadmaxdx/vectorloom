@@ -355,7 +355,11 @@ Optional backup to Google Drive if you want the folder to survive a Colab discon
 ```python
 from google.colab import drive
 drive.mount("/content/drive")
-!cp -r /content/vectorloom/outputs /content/drive/MyDrive/vectorloom_outputs
+import os, shutil
+dst = "/content/drive/MyDrive/vectorloom_outputs"
+os.makedirs(dst, exist_ok=True)
+shutil.copytree("/content/vectorloom/outputs", dst, dirs_exist_ok=True)
+print("copied outputs to", dst)
 ```
 
 ---

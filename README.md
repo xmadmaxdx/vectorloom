@@ -47,7 +47,7 @@ Everything is implemented in this repo. It is not a wrapper around one API call:
 | Flat art + layers | `vectorloom/palette.py` | border flood-fill background removal, alpha handling, deterministic Lab k-means++, palette merging, tiny-region cleanup, role heuristics |
 | Pipeline + metrics | `vectorloom/vectorize.py` | raster -> SVG, dense-trace baseline, SSIM, silhouette IoU, size/node reduction, hitbox JSON |
 | Generation (GPU) | `vectorloom/generation.py` | SDXL + LCM-LoRA, optional scribble ControlNet, sketch preprocessing, style LoRA loading, VRAM/timing logs |
-| LoRA training (GPU) | `vectorloom/lora.py` | streaming icon dataset, cached VAE latents + cached CLIP embeddings, fp32 SDXL UNet LoRA training with gradient checkpointing and 8-bit Adam, diffusers-format LoRA save |
+| LoRA training (GPU) | `vectorloom/lora.py` | streaming icon dataset, cached VAE latents + cached CLIP embeddings, fp32 SDXL UNet LoRA training with gradient checkpointing and AdamW, diffusers-format LoRA save |
 | Colab UI | `vectorloom/dashboard.py` | ipywidgets sliders (colors, smoothness, background cut, seam), collider toggle, new-seed button, save button |
 | Benchmark | `vectorloom/benchmark.py` | runs 6 prompts on your own T4, writes CSV/JSON summary and per-asset folders |
 | Run book | `commands.md` | one Colab cell per step, from unzip to download, plus troubleshooting |
@@ -222,7 +222,7 @@ vectorloom/
   README.md
   LICENSE
   requirements.txt            CPU pipeline deps
-  requirements-colab.txt      + diffusers, transformers, peft, bitsandbytes, datasets
+  requirements-colab.txt      + diffusers, transformers, accelerate, peft, safetensors, datasets
   vectorloom/
     geometry.py
     palette.py

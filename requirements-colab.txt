@@ -3,6 +3,5 @@ diffusers>=0.30
 transformers>=4.44
 accelerate>=0.30
 peft>=0.11
-bitsandbytes>=0.43
 safetensors>=0.4
 datasets>=2.18
