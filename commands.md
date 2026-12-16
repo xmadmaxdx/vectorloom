@@ -69,6 +69,8 @@ print("files:", sorted(os.listdir(".")))
 
 ```python
 !nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+import os
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 import torch
 print("torch:", torch.__version__, "| cuda available:", torch.cuda.is_available())
 print("gpu:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "NONE -> change runtime to T4 GPU")
@@ -115,7 +117,7 @@ MAX_COLORS = 6              # flat palette size, 4-10 works well
 SIMPLIFY_TOLERANCE = 1.5    # 0.8 = keep more detail, 2.5 = simpler curves
 GUIDANCE = 1.0              # 1.0 is the safe T4 value. 1.3-1.5 can help prompt fit but uses more VRAM
 STEPS = 4                   # LCM-LoRA is trained for 4 steps
-IMAGE_SIZE = 768            # keep on the GPU. Use 640 if you get out-of-memory
+IMAGE_SIZE = 768            # use 640 if you still get out-of-memory
 SEED = 7
 STYLE_LORA = None           # after Part B use "outputs/lora_flat_icons"
 OUT_NAME = "health_potion"
@@ -132,7 +134,7 @@ if os.getcwd() not in sys.path:
     sys.path.insert(0, os.getcwd())
 from pathlib import Path
 from vectorloom.generation import AssetGenerator
-gen = AssetGenerator(style_lora=STYLE_LORA, verbose=True)
+gen = AssetGenerator(style_lora=STYLE_LORA, low_vram=True, attention_slicing=True, verbose=True)
 gen_result = gen.generate(prompt=PROMPT, sketch=SKETCH_PATH, seed=SEED, steps=STEPS, guidance_scale=GUIDANCE, size=IMAGE_SIZE)
 meta_view = {k: gen_result.meta[k] for k in ("pipeline_mode", "elapsed_s", "peak_vram_gb", "seed", "size", "used_controlnet")}
 print(meta_view)
@@ -285,7 +287,7 @@ if os.getcwd() not in sys.path:
     sys.path.insert(0, os.getcwd())
 from vectorloom.generation import AssetGenerator
 STYLE_LORA = "outputs/lora_flat_icons"
-gen = AssetGenerator(style_lora=STYLE_LORA, style_scale=0.8, verbose=True)
+gen = AssetGenerator(style_lora=STYLE_LORA, style_scale=0.8, low_vram=True, attention_slicing=True, verbose=True)
 gen_result = gen.generate(prompt=PROMPT, sketch=SKETCH_PATH, seed=SEED, steps=STEPS, guidance_scale=GUIDANCE, size=IMAGE_SIZE)
 print(gen_result.meta["style_lora"], "|", gen_result.meta["elapsed_s"], "s | peak VRAM", gen_result.meta["peak_vram_gb"], "GB")
 gen_result.image
@@ -329,7 +331,7 @@ if os.getcwd() not in sys.path:
 if "gen" not in globals():
     from vectorloom.generation import AssetGenerator
     _lora = STYLE_LORA if "STYLE_LORA" in globals() else None
-    gen = AssetGenerator(style_lora=_lora, verbose=True)
+    gen = AssetGenerator(style_lora=_lora, low_vram=True, attention_slicing=True, verbose=True)
 from vectorloom.benchmark import run_benchmark
 rows = run_benchmark(
     gen,
@@ -377,7 +379,7 @@ print("copied outputs to", dst)
 ## If something goes wrong
 
 - **No GPU / `cuda: False`**: Runtime -> Change runtime type -> T4 GPU -> Save. Free Colab gives a T4 only when one is available; try again later if it is busy.
-- **CUDA out of memory in Step 5 or Step 12**: set `IMAGE_SIZE = 640` (must be divisible by 8), keep `GUIDANCE = 1.0`, `STEPS = 4`, and rerun Steps 4-5. With a sketch, try `AssetGenerator(style_lora=STYLE_LORA, low_vram=True, verbose=True)`; it offloads to CPU RAM and is slower, but fits. LoRA + sketch + SDXL is the heaviest combination.
+- **CUDA out of memory in Step 5 or Step 12**: rerun Step 0 to get the latest code (it casts weights to fp16 and uses CPU offload + attention slicing by default). Keep `GUIDANCE = 1.0`, `STEPS = 4`. If it still fails, set `IMAGE_SIZE = 640` (must be divisible by 8) and rerun Steps 4-5. With a sketch, keep `low_vram=True`; LoRA + sketch + SDXL is the heaviest combination. If the runtime already has a broken pipeline loaded, restart the runtime, rerun Step 0, then run Steps 1-5.
 - **CUDA out of memory in Step 11 (LoRA training)**: restart the runtime, run Steps 0-3 only, then run Steps 10-11 before generating any image. Lower `resolution=448` (or `384`) and `max_steps=250`, `rank=4`.
 - **`git clone` fails or repo not found**: check the Colab internet connection and open https://github.com/xmadmaxdx/vectorloom in a browser. If git is blocked, run the **Optional - download the project as a zip** cell, skip Step 0, and continue with Step 1.
 - **Pip asks for a runtime restart**: click Restart, rerun Step 0 (it clones or pulls the latest code), then continue with Step 3.

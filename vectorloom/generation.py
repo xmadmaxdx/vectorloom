@@ -74,8 +74,8 @@ class AssetGenerator:
         style_lora=None,
         style_scale=0.8,
         lcm_scale=1.0,
-        low_vram=False,
-        attention_slicing=False,
+        low_vram=True,
+        attention_slicing=True,
         verbose=True,
     ):
         self.base_model = base_model
@@ -133,14 +133,28 @@ class AssetGenerator:
         else:
             pipe = StableDiffusionXLPipeline.from_pretrained(self.base_model, **kwargs)
         pipe.scheduler = LCMScheduler.from_config(pipe.scheduler.config)
+        for name in ("unet", "controlnet", "text_encoder", "text_encoder_2"):
+            module = getattr(pipe, name, None)
+            if module is not None:
+                try:
+                    current = next(module.parameters()).dtype
+                except StopIteration:
+                    current = None
+                if current is not None and current != dtype:
+                    module.to(dtype)
         self._apply_loras(pipe)
         pipe.vae.to(dtype=torch.float32)
+        try:
+            pipe.vae.enable_slicing()
+        except AttributeError:
+            pass
         if self.attention_slicing:
             pipe.enable_attention_slicing()
         if self.low_vram:
             pipe.enable_model_cpu_offload()
         else:
             pipe.to("cuda")
+        torch.cuda.empty_cache()
         pipe.set_progress_bar_config(disable=not self.verbose)
         self.pipe = pipe
         self.mode = wanted
