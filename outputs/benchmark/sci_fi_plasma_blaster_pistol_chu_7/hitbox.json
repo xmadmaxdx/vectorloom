@@ -1,0 +1,401 @@
+{
+  "asset_name": "sci_fi_plasma_blaster_pistol_chu_7",
+  "viewBox": [
+    0,
+    0,
+    512,
+    512
+  ],
+  "svg_stats": {
+    "layers": 6,
+    "paths": 25,
+    "anchor_nodes": 456,
+    "control_points": 802,
+    "file_size_kb": 16.4,
+    "file_size_bytes": 16796,
+    "raw_dense_nodes": 12856,
+    "raw_dense_file_size_kb": 150.01
+  },
+  "palette": [
+    {
+      "hex": "#1C2630",
+      "rgb": [
+        28,
+        38,
+        48
+      ],
+      "role": "shadow",
+      "area_share": 0.3838,
+      "boundary_share": 0.0
+    },
+    {
+      "hex": "#054484",
+      "rgb": [
+        5,
+        68,
+        132
+      ],
+      "role": "shadow",
+      "area_share": 0.1216,
+      "boundary_share": 0.0
+    },
+    {
+      "hex": "#018DD9",
+      "rgb": [
+        1,
+        141,
+        217
+      ],
+      "role": "shadow",
+      "area_share": 0.0546,
+      "boundary_share": 0.0111
+    },
+    {
+      "hex": "#FDA448",
+      "rgb": [
+        253,
+        164,
+        72
+      ],
+      "role": "base",
+      "area_share": 0.203,
+      "boundary_share": 0.1551
+    },
+    {
+      "hex": "#C7C5C6",
+      "rgb": [
+        199,
+        197,
+        198
+      ],
+      "role": "base",
+      "area_share": 0.1557,
+      "boundary_share": 0.8031
+    },
+    {
+      "hex": "#08B2E7",
+      "rgb": [
+        8,
+        178,
+        231
+      ],
+      "role": "base",
+      "area_share": 0.0811,
+      "boundary_share": 0.0307
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer-shadow-1",
+      "role": "shadow",
+      "color": "#1C2630",
+      "rgb": [
+        28,
+        38,
+        48
+      ],
+      "area_share": 0.3838,
+      "paths": 1,
+      "anchor_nodes": 84,
+      "control_points": 158
+    },
+    {
+      "id": "layer-shadow-2",
+      "role": "shadow",
+      "color": "#054484",
+      "rgb": [
+        5,
+        68,
+        132
+      ],
+      "area_share": 0.1216,
+      "paths": 5,
+      "anchor_nodes": 61,
+      "control_points": 94
+    },
+    {
+      "id": "layer-shadow-3",
+      "role": "shadow",
+      "color": "#018DD9",
+      "rgb": [
+        1,
+        141,
+        217
+      ],
+      "area_share": 0.0546,
+      "paths": 6,
+      "anchor_nodes": 69,
+      "control_points": 114
+    },
+    {
+      "id": "layer-base-1",
+      "role": "base",
+      "color": "#FDA448",
+      "rgb": [
+        253,
+        164,
+        72
+      ],
+      "area_share": 0.203,
+      "paths": 1,
+      "anchor_nodes": 36,
+      "control_points": 70
+    },
+    {
+      "id": "layer-base-2",
+      "role": "base",
+      "color": "#C7C5C6",
+      "rgb": [
+        199,
+        197,
+        198
+      ],
+      "area_share": 0.1557,
+      "paths": 8,
+      "anchor_nodes": 153,
+      "control_points": 290
+    },
+    {
+      "id": "layer-base-3",
+      "role": "base",
+      "color": "#08B2E7",
+      "rgb": [
+        8,
+        178,
+        231
+      ],
+      "area_share": 0.0811,
+      "paths": 4,
+      "anchor_nodes": 53,
+      "control_points": 76
+    }
+  ],
+  "collider_polygon": [
+    [
+      162.0,
+      375.5
+    ],
+    [
+      110.5,
+      364.0
+    ],
+    [
+      131.0,
+      207.5
+    ],
+    [
+      95.5,
+      210.0
+    ],
+    [
+      79.0,
+      299.5
+    ],
+    [
+      29.5,
+      288.0
+    ],
+    [
+      43.0,
+      131.5
+    ],
+    [
+      388.0,
+      89.5
+    ],
+    [
+      418.0,
+      136.5
+    ],
+    [
+      419.0,
+      87.5
+    ],
+    [
+      482.5,
+      139.0
+    ],
+    [
+      482.5,
+      225.0
+    ],
+    [
+      426.0,
+      207.5
+    ],
+    [
+      429.0,
+      238.5
+    ],
+    [
+      198.0,
+      206.5
+    ]
+  ],
+  "convex_hull": [
+    [
+      416.0,
+      87.5
+    ],
+    [
+      43.0,
+      131.5
+    ],
+    [
+      32.5,
+      294.0
+    ],
+    [
+      162.0,
+      375.5
+    ],
+    [
+      482.0,
+      225.5
+    ]
+  ],
+  "normalized_collider_polygon": [
+    [
+      0.3164,
+      0.7334
+    ],
+    [
+      0.2158,
+      0.7109
+    ],
+    [
+      0.2559,
+      0.4053
+    ],
+    [
+      0.1865,
+      0.4102
+    ],
+    [
+      0.1543,
+      0.585
+    ],
+    [
+      0.0576,
+      0.5625
+    ],
+    [
+      0.084,
+      0.2568
+    ],
+    [
+      0.7578,
+      0.1748
+    ],
+    [
+      0.8164,
+      0.2666
+    ],
+    [
+      0.8184,
+      0.1709
+    ],
+    [
+      0.9424,
+      0.2715
+    ],
+    [
+      0.9424,
+      0.4395
+    ],
+    [
+      0.832,
+      0.4053
+    ],
+    [
+      0.8379,
+      0.4658
+    ],
+    [
+      0.3867,
+      0.4033
+    ]
+  ],
+  "normalized_convex_hull": [
+    [
+      0.8125,
+      0.1709
+    ],
+    [
+      0.084,
+      0.2568
+    ],
+    [
+      0.0635,
+      0.5742
+    ],
+    [
+      0.3164,
+      0.7334
+    ],
+    [
+      0.9414,
+      0.4404
+    ]
+  ],
+  "bounds": [
+    30,
+    88,
+    453,
+    335
+  ],
+  "center": [
+    256.5,
+    255.5
+  ],
+  "metrics": {
+    "quantized_ssim": 0.9405,
+    "input_ssim": 0.9244,
+    "silhouette_iou": 0.9633,
+    "node_reduction_pct": 96.5,
+    "file_size_reduction_pct": 89.1,
+    "cropped_raster_png_kb": 77.21,
+    "size_vs_raster_reduction_pct": 78.8,
+    "renderer": "cairosvg",
+    "nodes_before": 12856,
+    "nodes_after": 456
+  },
+  "processing": {
+    "max_colors": 6,
+    "actual_colors": 6,
+    "color_merge_delta_e": 6.0,
+    "simplify_tolerance": 1.5,
+    "work_size": 512,
+    "background": {
+      "mode": "opaque",
+      "bg_tol": 0.085,
+      "transparent_share": 0.0,
+      "bg_color": [
+        221,
+        223,
+        222
+      ],
+      "foreground_share": 0.2616552734375
+    },
+    "min_region_px": 37
+  },
+  "context": {
+    "prompt": "sci-fi plasma blaster pistol, chunky silhouette, blue energy core, side view, flat vector game icon",
+    "full_prompt": "sci-fi plasma blaster pistol, chunky silhouette, blue energy core, side view, flat vector game icon, flat vector game icon, bold clean shapes, limited flat color palette, crisp edges, centered, isolated on plain solid white background, no text, no watermark, no drop shadow",
+    "seed": 7,
+    "steps": 5,
+    "guidance_scale": 1.0,
+    "size": 640,
+    "used_controlnet": false,
+    "controlnet_scale": null,
+    "pipeline_mode": "text",
+    "base_model": "stabilityai/stable-diffusion-xl-base-1.0",
+    "lcm_lora": "latent-consistency/lcm-lora-sdxl",
+    "controlnet_model": null,
+    "style_lora": "outputs/lora_flat_icons",
+    "style_scale": 0.8,
+    "elapsed_s": 8.42,
+    "peak_vram_gb": 5.37,
+    "gpu": "Tesla T4"
+  }
+}

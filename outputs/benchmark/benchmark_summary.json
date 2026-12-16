@@ -1,0 +1,20 @@
+{
+  "assets": 6,
+  "mean_generation_s": 9.05,
+  "mean_vectorize_s": 2.04,
+  "mean_peak_vram_gb": 5.37,
+  "mean_node_reduction_pct": 94.9,
+  "mean_file_size_reduction_pct": 85.3,
+  "mean_quantized_ssim": 0.91,
+  "mean_input_ssim": 0.8757,
+  "mean_silhouette_iou": 0.9665,
+  "renderer": "cairosvg",
+  "config": {
+    "max_colors": 6,
+    "simplify_tolerance": 1.5,
+    "size": 640,
+    "steps": 5,
+    "guidance_scale": 1.0,
+    "work_size": 512
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "asset_name": "chest_lora",
+  "viewBox": [
+    0,
+    0,
+    512,
+    512
+  ],
+  "svg_stats": {
+    "layers": 6,
+    "paths": 163,
+    "anchor_nodes": 2304,
+    "control_points": 3542,
+    "file_size_kb": 74.4,
+    "file_size_bytes": 76187,
+    "raw_dense_nodes": 34936,
+    "raw_dense_file_size_kb": 400.8
+  },
+  "palette": [
+    {
+      "hex": "#623D25",
+      "rgb": [
+        98,
+        61,
+        37
+      ],
+      "role": "shadow",
+      "area_share": 0.3088,
+      "boundary_share": 0.0734
+    },
+    {
+      "hex": "#190808",
+      "rgb": [
+        25,
+        8,
+        8
+      ],
+      "role": "shadow",
+      "area_share": 0.0203,
+      "boundary_share": 0.0
+    },
+    {
+      "hex": "#F8D241",
+      "rgb": [
+        248,
+        210,
+        65
+      ],
+      "role": "base",
+      "area_share": 0.2253,
+      "boundary_share": 0.0487
+    },
+    {
+      "hex": "#977250",
+      "rgb": [
+        151,
+        114,
+        80
+      ],
+      "role": "base",
+      "area_share": 0.2117,
+      "boundary_share": 0.0795
+    },
+    {
+      "hex": "#C88B21",
+      "rgb": [
+        200,
+        139,
+        33
+      ],
+      "role": "base",
+      "area_share": 0.1473,
+      "boundary_share": 0.025
+    },
+    {
+      "hex": "#DEDED5",
+      "rgb": [
+        222,
+        222,
+        213
+      ],
+      "role": "highlight",
+      "area_share": 0.0866,
+      "boundary_share": 0.7733
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer-shadow-1",
+      "role": "shadow",
+      "color": "#623D25",
+      "rgb": [
+        98,
+        61,
+        37
+      ],
+      "area_share": 0.3088,
+      "paths": 25,
+      "anchor_nodes": 350,
+      "control_points": 534
+    },
+    {
+      "id": "layer-shadow-2",
+      "role": "shadow",
+      "color": "#190808",
+      "rgb": [
+        25,
+        8,
+        8
+      ],
+      "area_share": 0.0203,
+      "paths": 1,
+      "anchor_nodes": 12,
+      "control_points": 22
+    },
+    {
+      "id": "layer-base-1",
+      "role": "base",
+      "color": "#F8D241",
+      "rgb": [
+        248,
+        210,
+        65
+      ],
+      "area_share": 0.2253,
+      "paths": 26,
+      "anchor_nodes": 461,
+      "control_points": 752
+    },
+    {
+      "id": "layer-base-2",
+      "role": "base",
+      "color": "#977250",
+      "rgb": [
+        151,
+        114,
+        80
+      ],
+      "area_share": 0.2117,
+      "paths": 27,
+      "anchor_nodes": 462,
+      "control_points": 608
+    },
+    {
+      "id": "layer-base-3",
+      "role": "base",
+      "color": "#C88B21",
+      "rgb": [
+        200,
+        139,
+        33
+      ],
+      "area_share": 0.1473,
+      "paths": 46,
+      "anchor_nodes": 541,
+      "control_points": 766
+    },
+    {
+      "id": "layer-highlight-1",
+      "role": "highlight",
+      "color": "#DEDED5",
+      "rgb": [
+        222,
+        222,
+        213
+      ],
+      "area_share": 0.0866,
+      "paths": 38,
+      "anchor_nodes": 478,
+      "control_points": 860
+    }
+  ],
+  "collider_polygon": [
+    [
+      206.0,
+      467.5
+    ],
+    [
+      181.0,
+      455.5
+    ],
+    [
+      94.0,
+      456.5
+    ],
+    [
+      87.0,
+      466.5
+    ],
+    [
+      30.5,
+      463.0
+    ],
+    [
+      50.5,
+      431.0
+    ],
+    [
+      42.5,
+      332.0
+    ],
+    [
+      52.5,
+      295.0
+    ],
+    [
+      75.0,
+      261.5
+    ],
+    [
+      192.0,
+      261.5
+    ],
+    [
+      209.5,
+      273.0
+    ],
+    [
+      235.5,
+      331.0
+    ],
+    [
+      232.5,
+      435.0
+    ],
+    [
+      250.5,
+      452.0
+    ],
+    [
+      253.5,
+      464.0
+    ]
+  ],
+  "convex_hull": [
+    [
+      75.0,
+      261.5
+    ],
+    [
+      52.5,
+      295.0
+    ],
+    [
+      42.5,
+      332.0
+    ],
+    [
+      30.5,
+      463.0
+    ],
+    [
+      252.0,
+      465.5
+    ],
+    [
+      235.5,
+      331.0
+    ],
+    [
+      209.5,
+      273.0
+    ],
+    [
+      192.0,
+      261.5
+    ]
+  ],
+  "normalized_collider_polygon": [
+    [
+      0.4023,
+      0.9131
+    ],
+    [
+      0.3535,
+      0.8896
+    ],
+    [
+      0.1836,
+      0.8916
+    ],
+    [
+      0.1699,
+      0.9111
+    ],
+    [
+      0.0596,
+      0.9043
+    ],
+    [
+      0.0986,
+      0.8418
+    ],
+    [
+      0.083,
+      0.6484
+    ],
+    [
+      0.1025,
+      0.5762
+    ],
+    [
+      0.1465,
+      0.5107
+    ],
+    [
+      0.375,
+      0.5107
+    ],
+    [
+      0.4092,
+      0.5332
+    ],
+    [
+      0.46,
+      0.6465
+    ],
+    [
+      0.4541,
+      0.8496
+    ],
+    [
+      0.4893,
+      0.8828
+    ],
+    [
+      0.4951,
+      0.9062
+    ]
+  ],
+  "normalized_convex_hull": [
+    [
+      0.1465,
+      0.5107
+    ],
+    [
+      0.1025,
+      0.5762
+    ],
+    [
+      0.083,
+      0.6484
+    ],
+    [
+      0.0596,
+      0.9043
+    ],
+    [
+      0.4922,
+      0.9092
+    ],
+    [
+      0.46,
+      0.6465
+    ],
+    [
+      0.4092,
+      0.5332
+    ],
+    [
+      0.375,
+      0.5107
+    ]
+  ],
+  "bounds": [
+    30,
+    37,
+    452,
+    438
+  ],
+  "center": [
+    256.0,
+    256.0
+  ],
+  "metrics": {
+    "quantized_ssim": 0.8945,
+    "input_ssim": 0.8186,
+    "silhouette_iou": 0.9726,
+    "node_reduction_pct": 93.4,
+    "file_size_reduction_pct": 81.4,
+    "cropped_raster_png_kb": 201.0,
+    "size_vs_raster_reduction_pct": 63.0,
+    "renderer": "cairosvg",
+    "nodes_before": 34936,
+    "nodes_after": 2304
+  },
+  "processing": {
+    "max_colors": 6,
+    "actual_colors": 6,
+    "color_merge_delta_e": 6.0,
+    "simplify_tolerance": 1.5,
+    "work_size": 512,
+    "background": {
+      "mode": "opaque",
+      "bg_tol": 0.085,
+      "transparent_share": 0.0,
+      "bg_color": [
+        245,
+        245,
+        244
+      ],
+      "foreground_share": 0.54795654296875
+    },
+    "min_region_px": 37
+  },
+  "context": {
+    "prompt": "2D fantasy treasure chest, open lid, gold coins, flat vector game icon, crisp edges",
+    "full_prompt": "2D fantasy treasure chest, open lid, gold coins, flat vector game icon, crisp edges, flat vector game icon, bold clean shapes, limited flat color palette, crisp edges, centered, isolated on plain solid white background, no text, no watermark, no drop shadow",
+    "seed": 7,
+    "steps": 4,
+    "guidance_scale": 1.0,
+    "size": 640,
+    "used_controlnet": false,
+    "controlnet_scale": null,
+    "pipeline_mode": "text",
+    "base_model": "stabilityai/stable-diffusion-xl-base-1.0",
+    "lcm_lora": "latent-consistency/lcm-lora-sdxl",
+    "controlnet_model": null,
+    "style_lora": "outputs/lora_flat_icons",
+    "style_scale": 0.8,
+    "elapsed_s": 35.33,
+    "peak_vram_gb": 5.27,
+    "gpu": "Tesla T4"
+  }
+}

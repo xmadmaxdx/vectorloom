@@ -1,0 +1,409 @@
+{
+  "asset_name": "stack_of_shiny_gold_coins_with_a_7",
+  "viewBox": [
+    0,
+    0,
+    512,
+    512
+  ],
+  "svg_stats": {
+    "layers": 6,
+    "paths": 305,
+    "anchor_nodes": 4264,
+    "control_points": 6562,
+    "file_size_kb": 136.84,
+    "file_size_bytes": 140122,
+    "raw_dense_nodes": 60320,
+    "raw_dense_file_size_kb": 691.21
+  },
+  "palette": [
+    {
+      "hex": "#8C5408",
+      "rgb": [
+        140,
+        84,
+        8
+      ],
+      "role": "shadow",
+      "area_share": 0.165,
+      "boundary_share": 0.0964
+    },
+    {
+      "hex": "#A89677",
+      "rgb": [
+        168,
+        150,
+        119
+      ],
+      "role": "shadow",
+      "area_share": 0.0289,
+      "boundary_share": 0.0278
+    },
+    {
+      "hex": "#F4CF3C",
+      "rgb": [
+        244,
+        207,
+        60
+      ],
+      "role": "base",
+      "area_share": 0.2889,
+      "boundary_share": 0.1534
+    },
+    {
+      "hex": "#CF9C1F",
+      "rgb": [
+        207,
+        156,
+        31
+      ],
+      "role": "base",
+      "area_share": 0.26,
+      "boundary_share": 0.1027
+    },
+    {
+      "hex": "#F8E76F",
+      "rgb": [
+        248,
+        231,
+        111
+      ],
+      "role": "highlight",
+      "area_share": 0.1603,
+      "boundary_share": 0.1443
+    },
+    {
+      "hex": "#DCDAD6",
+      "rgb": [
+        220,
+        218,
+        214
+      ],
+      "role": "highlight",
+      "area_share": 0.097,
+      "boundary_share": 0.4754
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer-shadow-1",
+      "role": "shadow",
+      "color": "#8C5408",
+      "rgb": [
+        140,
+        84,
+        8
+      ],
+      "area_share": 0.165,
+      "paths": 39,
+      "anchor_nodes": 568,
+      "control_points": 914
+    },
+    {
+      "id": "layer-shadow-2",
+      "role": "shadow",
+      "color": "#A89677",
+      "rgb": [
+        168,
+        150,
+        119
+      ],
+      "area_share": 0.0289,
+      "paths": 18,
+      "anchor_nodes": 169,
+      "control_points": 328
+    },
+    {
+      "id": "layer-base-1",
+      "role": "base",
+      "color": "#F4CF3C",
+      "rgb": [
+        244,
+        207,
+        60
+      ],
+      "area_share": 0.2889,
+      "paths": 63,
+      "anchor_nodes": 1088,
+      "control_points": 1552
+    },
+    {
+      "id": "layer-base-2",
+      "role": "base",
+      "color": "#CF9C1F",
+      "rgb": [
+        207,
+        156,
+        31
+      ],
+      "area_share": 0.26,
+      "paths": 60,
+      "anchor_nodes": 1172,
+      "control_points": 1734
+    },
+    {
+      "id": "layer-highlight-1",
+      "role": "highlight",
+      "color": "#F8E76F",
+      "rgb": [
+        248,
+        231,
+        111
+      ],
+      "area_share": 0.1603,
+      "paths": 99,
+      "anchor_nodes": 879,
+      "control_points": 1378
+    },
+    {
+      "id": "layer-highlight-2",
+      "role": "highlight",
+      "color": "#DCDAD6",
+      "rgb": [
+        220,
+        218,
+        214
+      ],
+      "area_share": 0.097,
+      "paths": 26,
+      "anchor_nodes": 388,
+      "control_points": 656
+    }
+  ],
+  "collider_polygon": [
+    [
+      422.0,
+      290.5
+    ],
+    [
+      391.5,
+      274.0
+    ],
+    [
+      412.5,
+      198.0
+    ],
+    [
+      389.5,
+      159.0
+    ],
+    [
+      424.5,
+      110.0
+    ],
+    [
+      387.5,
+      83.0
+    ],
+    [
+      400.0,
+      50.5
+    ],
+    [
+      444.0,
+      36.5
+    ],
+    [
+      479.5,
+      69.0
+    ],
+    [
+      440.5,
+      111.0
+    ],
+    [
+      478.5,
+      134.0
+    ],
+    [
+      475.5,
+      175.0
+    ],
+    [
+      448.5,
+      194.0
+    ],
+    [
+      472.5,
+      211.0
+    ],
+    [
+      475.5,
+      256.0
+    ]
+  ],
+  "convex_hull": [
+    [
+      432.0,
+      36.5
+    ],
+    [
+      387.5,
+      83.0
+    ],
+    [
+      391.5,
+      274.0
+    ],
+    [
+      419.0,
+      290.5
+    ],
+    [
+      475.5,
+      256.0
+    ],
+    [
+      479.5,
+      69.0
+    ]
+  ],
+  "normalized_collider_polygon": [
+    [
+      0.8242,
+      0.5674
+    ],
+    [
+      0.7646,
+      0.5352
+    ],
+    [
+      0.8057,
+      0.3867
+    ],
+    [
+      0.7607,
+      0.3105
+    ],
+    [
+      0.8291,
+      0.2148
+    ],
+    [
+      0.7568,
+      0.1621
+    ],
+    [
+      0.7812,
+      0.0986
+    ],
+    [
+      0.8672,
+      0.0713
+    ],
+    [
+      0.9365,
+      0.1348
+    ],
+    [
+      0.8604,
+      0.2168
+    ],
+    [
+      0.9346,
+      0.2617
+    ],
+    [
+      0.9287,
+      0.3418
+    ],
+    [
+      0.876,
+      0.3789
+    ],
+    [
+      0.9229,
+      0.4121
+    ],
+    [
+      0.9287,
+      0.5
+    ]
+  ],
+  "normalized_convex_hull": [
+    [
+      0.8438,
+      0.0713
+    ],
+    [
+      0.7568,
+      0.1621
+    ],
+    [
+      0.7646,
+      0.5352
+    ],
+    [
+      0.8184,
+      0.5674
+    ],
+    [
+      0.9287,
+      0.5
+    ],
+    [
+      0.9365,
+      0.1348
+    ]
+  ],
+  "bounds": [
+    31,
+    33,
+    449,
+    447
+  ],
+  "center": [
+    255.5,
+    256.5
+  ],
+  "metrics": {
+    "quantized_ssim": 0.8713,
+    "input_ssim": 0.7992,
+    "silhouette_iou": 0.9691,
+    "node_reduction_pct": 92.9,
+    "file_size_reduction_pct": 80.2,
+    "cropped_raster_png_kb": 258.88,
+    "size_vs_raster_reduction_pct": 47.1,
+    "renderer": "cairosvg",
+    "nodes_before": 60320,
+    "nodes_after": 4264
+  },
+  "processing": {
+    "max_colors": 6,
+    "actual_colors": 6,
+    "color_merge_delta_e": 6.0,
+    "simplify_tolerance": 1.5,
+    "work_size": 512,
+    "background": {
+      "mode": "opaque",
+      "bg_tol": 0.085,
+      "transparent_share": 0.0,
+      "bg_color": [
+        237,
+        237,
+        239
+      ],
+      "foreground_share": 0.60319091796875
+    },
+    "min_region_px": 37
+  },
+  "context": {
+    "prompt": "stack of shiny gold coins with a star embossed, flat vector game icon",
+    "full_prompt": "stack of shiny gold coins with a star embossed, flat vector game icon, flat vector game icon, bold clean shapes, limited flat color palette, crisp edges, centered, isolated on plain solid white background, no text, no watermark, no drop shadow",
+    "seed": 7,
+    "steps": 4,
+    "guidance_scale": 1.0,
+    "size": 640,
+    "used_controlnet": false,
+    "controlnet_scale": null,
+    "pipeline_mode": "text",
+    "base_model": "stabilityai/stable-diffusion-xl-base-1.0",
+    "lcm_lora": "latent-consistency/lcm-lora-sdxl",
+    "controlnet_model": null,
+    "style_lora": "outputs/lora_flat_icons",
+    "style_scale": 0.8,
+    "elapsed_s": 8.06,
+    "peak_vram_gb": 5.27,
+    "gpu": "Tesla T4"
+  }
+}

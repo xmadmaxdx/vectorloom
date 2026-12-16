@@ -1,0 +1,425 @@
+{
+  "asset_name": "cute_slime_creature_bright_green_7",
+  "viewBox": [
+    0,
+    0,
+    512,
+    512
+  ],
+  "svg_stats": {
+    "layers": 6,
+    "paths": 71,
+    "anchor_nodes": 1026,
+    "control_points": 1710,
+    "file_size_kb": 35.38,
+    "file_size_bytes": 36225,
+    "raw_dense_nodes": 18236,
+    "raw_dense_file_size_kb": 210.23
+  },
+  "palette": [
+    {
+      "hex": "#154615",
+      "rgb": [
+        21,
+        70,
+        21
+      ],
+      "role": "shadow",
+      "area_share": 0.1099,
+      "boundary_share": 0.0
+    },
+    {
+      "hex": "#FBB892",
+      "rgb": [
+        251,
+        184,
+        146
+      ],
+      "role": "base",
+      "area_share": 0.2422,
+      "boundary_share": 0.2402
+    },
+    {
+      "hex": "#6BC85D",
+      "rgb": [
+        107,
+        200,
+        93
+      ],
+      "role": "base",
+      "area_share": 0.1183,
+      "boundary_share": 0.1068
+    },
+    {
+      "hex": "#ABEA76",
+      "rgb": [
+        171,
+        234,
+        118
+      ],
+      "role": "highlight",
+      "area_share": 0.1345,
+      "boundary_share": 0.1458
+    },
+    {
+      "hex": "#F2E0C6",
+      "rgb": [
+        242,
+        224,
+        198
+      ],
+      "role": "highlight",
+      "area_share": 0.042,
+      "boundary_share": 0.1882
+    },
+    {
+      "hex": "#64D54D",
+      "rgb": [
+        100,
+        213,
+        77
+      ],
+      "role": "outline",
+      "area_share": 0.3531,
+      "boundary_share": 0.319
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer-shadow-1",
+      "role": "shadow",
+      "color": "#154615",
+      "rgb": [
+        21,
+        70,
+        21
+      ],
+      "area_share": 0.1099,
+      "paths": 13,
+      "anchor_nodes": 142,
+      "control_points": 264
+    },
+    {
+      "id": "layer-base-1",
+      "role": "base",
+      "color": "#FBB892",
+      "rgb": [
+        251,
+        184,
+        146
+      ],
+      "area_share": 0.2422,
+      "paths": 2,
+      "anchor_nodes": 55,
+      "control_points": 96
+    },
+    {
+      "id": "layer-base-2",
+      "role": "base",
+      "color": "#6BC85D",
+      "rgb": [
+        107,
+        200,
+        93
+      ],
+      "area_share": 0.1183,
+      "paths": 20,
+      "anchor_nodes": 258,
+      "control_points": 392
+    },
+    {
+      "id": "layer-highlight-1",
+      "role": "highlight",
+      "color": "#ABEA76",
+      "rgb": [
+        171,
+        234,
+        118
+      ],
+      "area_share": 0.1345,
+      "paths": 9,
+      "anchor_nodes": 157,
+      "control_points": 274
+    },
+    {
+      "id": "layer-highlight-2",
+      "role": "highlight",
+      "color": "#F2E0C6",
+      "rgb": [
+        242,
+        224,
+        198
+      ],
+      "area_share": 0.042,
+      "paths": 19,
+      "anchor_nodes": 133,
+      "control_points": 202
+    },
+    {
+      "id": "layer-outline",
+      "role": "outline",
+      "color": "#64D54D",
+      "rgb": [
+        100,
+        213,
+        77
+      ],
+      "area_share": 0.3531,
+      "paths": 8,
+      "anchor_nodes": 281,
+      "control_points": 482
+    }
+  ],
+  "collider_polygon": [
+    [
+      430.0,
+      279.5
+    ],
+    [
+      318.0,
+      279.5
+    ],
+    [
+      289.0,
+      263.5
+    ],
+    [
+      267.5,
+      240.0
+    ],
+    [
+      265.5,
+      219.0
+    ],
+    [
+      288.5,
+      186.0
+    ],
+    [
+      283.5,
+      123.0
+    ],
+    [
+      273.5,
+      108.0
+    ],
+    [
+      272.5,
+      85.0
+    ],
+    [
+      285.5,
+      62.0
+    ],
+    [
+      298.5,
+      57.0
+    ],
+    [
+      299.0,
+      27.5
+    ],
+    [
+      448.5,
+      28.0
+    ],
+    [
+      449.5,
+      146.0
+    ],
+    [
+      468.5,
+      234.0
+    ],
+    [
+      456.5,
+      262.0
+    ]
+  ],
+  "convex_hull": [
+    [
+      299.0,
+      27.5
+    ],
+    [
+      272.5,
+      85.0
+    ],
+    [
+      267.5,
+      240.0
+    ],
+    [
+      318.0,
+      279.5
+    ],
+    [
+      441.0,
+      275.5
+    ],
+    [
+      468.5,
+      234.0
+    ],
+    [
+      448.5,
+      28.0
+    ]
+  ],
+  "normalized_collider_polygon": [
+    [
+      0.8398,
+      0.5459
+    ],
+    [
+      0.6211,
+      0.5459
+    ],
+    [
+      0.5645,
+      0.5146
+    ],
+    [
+      0.5225,
+      0.4688
+    ],
+    [
+      0.5186,
+      0.4277
+    ],
+    [
+      0.5635,
+      0.3633
+    ],
+    [
+      0.5537,
+      0.2402
+    ],
+    [
+      0.5342,
+      0.2109
+    ],
+    [
+      0.5322,
+      0.166
+    ],
+    [
+      0.5576,
+      0.1211
+    ],
+    [
+      0.583,
+      0.1113
+    ],
+    [
+      0.584,
+      0.0537
+    ],
+    [
+      0.876,
+      0.0547
+    ],
+    [
+      0.8779,
+      0.2852
+    ],
+    [
+      0.915,
+      0.457
+    ],
+    [
+      0.8916,
+      0.5117
+    ]
+  ],
+  "normalized_convex_hull": [
+    [
+      0.584,
+      0.0537
+    ],
+    [
+      0.5322,
+      0.166
+    ],
+    [
+      0.5225,
+      0.4688
+    ],
+    [
+      0.6211,
+      0.5459
+    ],
+    [
+      0.8613,
+      0.5381
+    ],
+    [
+      0.915,
+      0.457
+    ],
+    [
+      0.876,
+      0.0547
+    ]
+  ],
+  "bounds": [
+    38,
+    28,
+    437,
+    455
+  ],
+  "center": [
+    256.5,
+    255.5
+  ],
+  "metrics": {
+    "quantized_ssim": 0.9346,
+    "input_ssim": 0.8915,
+    "silhouette_iou": 0.9794,
+    "node_reduction_pct": 94.4,
+    "file_size_reduction_pct": 83.2,
+    "cropped_raster_png_kb": 156.05,
+    "size_vs_raster_reduction_pct": 77.3,
+    "renderer": "cairosvg",
+    "nodes_before": 18236,
+    "nodes_after": 1026
+  },
+  "processing": {
+    "max_colors": 6,
+    "actual_colors": 6,
+    "color_merge_delta_e": 6.0,
+    "simplify_tolerance": 1.5,
+    "work_size": 512,
+    "background": {
+      "mode": "opaque",
+      "bg_tol": 0.085,
+      "transparent_share": 0.0,
+      "bg_color": [
+        246,
+        249,
+        251
+      ],
+      "foreground_share": 0.6866552734375
+    },
+    "min_region_px": 37
+  },
+  "context": {
+    "prompt": "cute slime creature, bright green, simple face, flat vector game icon",
+    "full_prompt": "cute slime creature, bright green, simple face, flat vector game icon, flat vector game icon, bold clean shapes, limited flat color palette, crisp edges, centered, isolated on plain solid white background, no text, no watermark, no drop shadow",
+    "seed": 7,
+    "steps": 5,
+    "guidance_scale": 1.0,
+    "size": 640,
+    "used_controlnet": false,
+    "controlnet_scale": null,
+    "pipeline_mode": "text",
+    "base_model": "stabilityai/stable-diffusion-xl-base-1.0",
+    "lcm_lora": "latent-consistency/lcm-lora-sdxl",
+    "controlnet_model": null,
+    "style_lora": "outputs/lora_flat_icons",
+    "style_scale": 0.8,
+    "elapsed_s": 8.64,
+    "peak_vram_gb": 5.37,
+    "gpu": "Tesla T4"
+  }
+}

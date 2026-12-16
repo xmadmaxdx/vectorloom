@@ -1,0 +1,409 @@
+{
+  "asset_name": "2d_fantasy_health_potion_bottle__7",
+  "viewBox": [
+    0,
+    0,
+    512,
+    512
+  ],
+  "svg_stats": {
+    "layers": 6,
+    "paths": 134,
+    "anchor_nodes": 1930,
+    "control_points": 3136,
+    "file_size_kb": 64.25,
+    "file_size_bytes": 65795,
+    "raw_dense_nodes": 28960,
+    "raw_dense_file_size_kb": 333.36
+  },
+  "palette": [
+    {
+      "hex": "#69625F",
+      "rgb": [
+        105,
+        98,
+        95
+      ],
+      "role": "shadow",
+      "area_share": 0.2626,
+      "boundary_share": 0.1121
+    },
+    {
+      "hex": "#561A15",
+      "rgb": [
+        86,
+        26,
+        21
+      ],
+      "role": "shadow",
+      "area_share": 0.0845,
+      "boundary_share": 0.0852
+    },
+    {
+      "hex": "#B3A9A4",
+      "rgb": [
+        179,
+        169,
+        164
+      ],
+      "role": "base",
+      "area_share": 0.2149,
+      "boundary_share": 0.452
+    },
+    {
+      "hex": "#EE100D",
+      "rgb": [
+        238,
+        16,
+        13
+      ],
+      "role": "base",
+      "area_share": 0.1335,
+      "boundary_share": 0.0535
+    },
+    {
+      "hex": "#DA905A",
+      "rgb": [
+        218,
+        144,
+        90
+      ],
+      "role": "base",
+      "area_share": 0.1083,
+      "boundary_share": 0.0654
+    },
+    {
+      "hex": "#251E20",
+      "rgb": [
+        37,
+        30,
+        32
+      ],
+      "role": "outline",
+      "area_share": 0.1962,
+      "boundary_share": 0.2319
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer-shadow-1",
+      "role": "shadow",
+      "color": "#69625F",
+      "rgb": [
+        105,
+        98,
+        95
+      ],
+      "area_share": 0.2626,
+      "paths": 22,
+      "anchor_nodes": 545,
+      "control_points": 842
+    },
+    {
+      "id": "layer-shadow-2",
+      "role": "shadow",
+      "color": "#561A15",
+      "rgb": [
+        86,
+        26,
+        21
+      ],
+      "area_share": 0.0845,
+      "paths": 13,
+      "anchor_nodes": 187,
+      "control_points": 292
+    },
+    {
+      "id": "layer-base-1",
+      "role": "base",
+      "color": "#B3A9A4",
+      "rgb": [
+        179,
+        169,
+        164
+      ],
+      "area_share": 0.2149,
+      "paths": 53,
+      "anchor_nodes": 552,
+      "control_points": 928
+    },
+    {
+      "id": "layer-base-2",
+      "role": "base",
+      "color": "#EE100D",
+      "rgb": [
+        238,
+        16,
+        13
+      ],
+      "area_share": 0.1335,
+      "paths": 5,
+      "anchor_nodes": 97,
+      "control_points": 158
+    },
+    {
+      "id": "layer-base-3",
+      "role": "base",
+      "color": "#DA905A",
+      "rgb": [
+        218,
+        144,
+        90
+      ],
+      "area_share": 0.1083,
+      "paths": 15,
+      "anchor_nodes": 168,
+      "control_points": 284
+    },
+    {
+      "id": "layer-outline",
+      "role": "outline",
+      "color": "#251E20",
+      "rgb": [
+        37,
+        30,
+        32
+      ],
+      "area_share": 0.1962,
+      "paths": 26,
+      "anchor_nodes": 381,
+      "control_points": 632
+    }
+  ],
+  "collider_polygon": [
+    [
+      210.0,
+      276.5
+    ],
+    [
+      154.5,
+      261.0
+    ],
+    [
+      123.5,
+      179.0
+    ],
+    [
+      134.5,
+      137.0
+    ],
+    [
+      178.5,
+      95.0
+    ],
+    [
+      169.5,
+      85.0
+    ],
+    [
+      175.5,
+      47.0
+    ],
+    [
+      197.0,
+      39.5
+    ],
+    [
+      221.5,
+      44.0
+    ],
+    [
+      222.5,
+      97.0
+    ],
+    [
+      257.5,
+      133.0
+    ],
+    [
+      270.5,
+      167.0
+    ],
+    [
+      238.5,
+      242.0
+    ],
+    [
+      241.5,
+      263.0
+    ]
+  ],
+  "convex_hull": [
+    [
+      221.5,
+      44.0
+    ],
+    [
+      175.5,
+      47.0
+    ],
+    [
+      123.5,
+      179.0
+    ],
+    [
+      154.5,
+      261.0
+    ],
+    [
+      210.0,
+      276.5
+    ],
+    [
+      241.5,
+      263.0
+    ],
+    [
+      270.5,
+      167.0
+    ]
+  ],
+  "normalized_collider_polygon": [
+    [
+      0.4102,
+      0.54
+    ],
+    [
+      0.3018,
+      0.5098
+    ],
+    [
+      0.2412,
+      0.3496
+    ],
+    [
+      0.2627,
+      0.2676
+    ],
+    [
+      0.3486,
+      0.1855
+    ],
+    [
+      0.3311,
+      0.166
+    ],
+    [
+      0.3428,
+      0.0918
+    ],
+    [
+      0.3848,
+      0.0771
+    ],
+    [
+      0.4326,
+      0.0859
+    ],
+    [
+      0.4346,
+      0.1895
+    ],
+    [
+      0.5029,
+      0.2598
+    ],
+    [
+      0.5283,
+      0.3262
+    ],
+    [
+      0.4658,
+      0.4727
+    ],
+    [
+      0.4717,
+      0.5137
+    ]
+  ],
+  "normalized_convex_hull": [
+    [
+      0.4326,
+      0.0859
+    ],
+    [
+      0.3428,
+      0.0918
+    ],
+    [
+      0.2412,
+      0.3496
+    ],
+    [
+      0.3018,
+      0.5098
+    ],
+    [
+      0.4102,
+      0.54
+    ],
+    [
+      0.4717,
+      0.5137
+    ],
+    [
+      0.5283,
+      0.3262
+    ]
+  ],
+  "bounds": [
+    30,
+    40,
+    451,
+    430
+  ],
+  "center": [
+    255.5,
+    255.0
+  ],
+  "metrics": {
+    "quantized_ssim": 0.8954,
+    "input_ssim": 0.8356,
+    "silhouette_iou": 0.9687,
+    "node_reduction_pct": 93.3,
+    "file_size_reduction_pct": 80.7,
+    "cropped_raster_png_kb": 165.63,
+    "size_vs_raster_reduction_pct": 61.2,
+    "renderer": "cairosvg",
+    "nodes_before": 28960,
+    "nodes_after": 1930
+  },
+  "processing": {
+    "max_colors": 6,
+    "actual_colors": 6,
+    "color_merge_delta_e": 6.0,
+    "simplify_tolerance": 1.5,
+    "work_size": 512,
+    "background": {
+      "mode": "opaque",
+      "bg_tol": 0.085,
+      "transparent_share": 0.0,
+      "bg_color": [
+        227,
+        229,
+        229
+      ],
+      "foreground_share": 0.45664306640625
+    },
+    "min_region_px": 37
+  },
+  "context": {
+    "prompt": "2D fantasy health potion bottle, glowing red liquid, cork stopper, flat vector game icon, crisp edges",
+    "full_prompt": "2D fantasy health potion bottle, glowing red liquid, cork stopper, flat vector game icon, crisp edges, flat vector game icon, bold clean shapes, limited flat color palette, crisp edges, centered, isolated on plain solid white background, no text, no watermark, no drop shadow",
+    "seed": 7,
+    "steps": 4,
+    "guidance_scale": 1.0,
+    "size": 640,
+    "used_controlnet": false,
+    "controlnet_scale": null,
+    "pipeline_mode": "text",
+    "base_model": "stabilityai/stable-diffusion-xl-base-1.0",
+    "lcm_lora": "latent-consistency/lcm-lora-sdxl",
+    "controlnet_model": null,
+    "style_lora": "outputs/lora_flat_icons",
+    "style_scale": 0.8,
+    "elapsed_s": 9.16,
+    "peak_vram_gb": 5.27,
+    "gpu": "Tesla T4"
+  }
+}

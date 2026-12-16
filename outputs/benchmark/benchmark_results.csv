@@ -1,0 +1,7 @@
+asset,prompt,seed,used_controlnet,generation_s,vectorize_s,peak_vram_gb,layers,paths,nodes,dense_nodes,node_reduction_pct,svg_kb,dense_kb,file_size_reduction_pct,quantized_ssim,input_ssim,silhouette_iou,collider_points,renderer
+2d_fantasy_health_potion_bottle__7,"2D fantasy health potion bottle, glowing red liquid, cork stopper, flat vector game icon, crisp edges",7,False,11.69,2.54,5.37,6,98,1547,24002,93.6,50.11,276.37,81.9,0.9035,0.8494,0.9695,14,cairosvg
+sci_fi_plasma_blaster_pistol_chu_7,"sci-fi plasma blaster pistol, chunky silhouette, blue energy core, side view, flat vector game icon",7,False,8.42,1.08,5.37,6,25,456,12856,96.5,16.4,150.01,89.1,0.9405,0.9244,0.9633,15,cairosvg
+round_wooden_shield_with_iron_ri_7,"round wooden shield with iron rim and red emblem, front view, flat vector game icon",7,False,8.65,2.26,5.37,6,126,1622,41276,96.1,51.13,476.22,89.3,0.8733,0.845,0.9881,16,cairosvg
+stack_of_shiny_gold_coins_with_a_7,"stack of shiny gold coins with a star embossed, flat vector game icon",7,False,8.91,3.26,5.37,6,337,4552,63488,92.8,146.01,726.88,79.9,0.861,0.7976,0.9645,14,cairosvg
+cute_slime_creature_bright_green_7,"cute slime creature, bright green, simple face, flat vector game icon",7,False,8.64,1.76,5.37,6,71,1026,18236,94.4,35.38,210.23,83.2,0.9346,0.8915,0.9794,16,cairosvg
+medieval_iron_sword_with_leather_7,"medieval iron sword with leather grip, diagonal, flat vector game icon",7,False,7.97,1.36,5.37,6,19,268,6676,96.0,9.08,76.76,88.2,0.9473,0.9463,0.934,16,cairosvg

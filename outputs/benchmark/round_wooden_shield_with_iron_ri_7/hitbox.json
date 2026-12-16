@@ -1,0 +1,433 @@
+{
+  "asset_name": "round_wooden_shield_with_iron_ri_7",
+  "viewBox": [
+    0,
+    0,
+    512,
+    512
+  ],
+  "svg_stats": {
+    "layers": 6,
+    "paths": 126,
+    "anchor_nodes": 1622,
+    "control_points": 2294,
+    "file_size_kb": 51.13,
+    "file_size_bytes": 52359,
+    "raw_dense_nodes": 41276,
+    "raw_dense_file_size_kb": 476.22
+  },
+  "palette": [
+    {
+      "hex": "#47291D",
+      "rgb": [
+        71,
+        41,
+        29
+      ],
+      "role": "shadow",
+      "area_share": 0.1421,
+      "boundary_share": 0.0
+    },
+    {
+      "hex": "#DB282B",
+      "rgb": [
+        219,
+        40,
+        43
+      ],
+      "role": "shadow",
+      "area_share": 0.1217,
+      "boundary_share": 0.117
+    },
+    {
+      "hex": "#805D46",
+      "rgb": [
+        128,
+        93,
+        70
+      ],
+      "role": "shadow",
+      "area_share": 0.1005,
+      "boundary_share": 0.0128
+    },
+    {
+      "hex": "#D0AF95",
+      "rgb": [
+        208,
+        175,
+        149
+      ],
+      "role": "base",
+      "area_share": 0.2569,
+      "boundary_share": 0.4298
+    },
+    {
+      "hex": "#F3DEC6",
+      "rgb": [
+        243,
+        222,
+        198
+      ],
+      "role": "base",
+      "area_share": 0.2434,
+      "boundary_share": 0.034
+    },
+    {
+      "hex": "#B09074",
+      "rgb": [
+        176,
+        144,
+        116
+      ],
+      "role": "base",
+      "area_share": 0.1354,
+      "boundary_share": 0.4064
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer-shadow-1",
+      "role": "shadow",
+      "color": "#47291D",
+      "rgb": [
+        71,
+        41,
+        29
+      ],
+      "area_share": 0.1421,
+      "paths": 8,
+      "anchor_nodes": 146,
+      "control_points": 248
+    },
+    {
+      "id": "layer-shadow-2",
+      "role": "shadow",
+      "color": "#DB282B",
+      "rgb": [
+        219,
+        40,
+        43
+      ],
+      "area_share": 0.1217,
+      "paths": 4,
+      "anchor_nodes": 77,
+      "control_points": 146
+    },
+    {
+      "id": "layer-shadow-3",
+      "role": "shadow",
+      "color": "#805D46",
+      "rgb": [
+        128,
+        93,
+        70
+      ],
+      "area_share": 0.1005,
+      "paths": 22,
+      "anchor_nodes": 279,
+      "control_points": 428
+    },
+    {
+      "id": "layer-base-1",
+      "role": "base",
+      "color": "#D0AF95",
+      "rgb": [
+        208,
+        175,
+        149
+      ],
+      "area_share": 0.2569,
+      "paths": 40,
+      "anchor_nodes": 500,
+      "control_points": 644
+    },
+    {
+      "id": "layer-base-2",
+      "role": "base",
+      "color": "#F3DEC6",
+      "rgb": [
+        243,
+        222,
+        198
+      ],
+      "area_share": 0.2434,
+      "paths": 18,
+      "anchor_nodes": 175,
+      "control_points": 266
+    },
+    {
+      "id": "layer-base-3",
+      "role": "base",
+      "color": "#B09074",
+      "rgb": [
+        176,
+        144,
+        116
+      ],
+      "area_share": 0.1354,
+      "paths": 34,
+      "anchor_nodes": 445,
+      "control_points": 562
+    }
+  ],
+  "collider_polygon": [
+    [
+      470.5,
+      469.0
+    ],
+    [
+      61.5,
+      469.0
+    ],
+    [
+      68.5,
+      389.0
+    ],
+    [
+      33.5,
+      316.0
+    ],
+    [
+      29.5,
+      221.0
+    ],
+    [
+      45.5,
+      153.0
+    ],
+    [
+      88.0,
+      96.5
+    ],
+    [
+      222.0,
+      40.5
+    ],
+    [
+      324.0,
+      51.5
+    ],
+    [
+      383.0,
+      84.5
+    ],
+    [
+      429.0,
+      71.5
+    ],
+    [
+      453.5,
+      85.0
+    ],
+    [
+      467.5,
+      138.0
+    ],
+    [
+      447.5,
+      165.0
+    ],
+    [
+      480.5,
+      225.0
+    ],
+    [
+      456.5,
+      284.0
+    ]
+  ],
+  "convex_hull": [
+    [
+      222.0,
+      40.5
+    ],
+    [
+      111.0,
+      79.5
+    ],
+    [
+      45.5,
+      153.0
+    ],
+    [
+      29.5,
+      287.0
+    ],
+    [
+      61.5,
+      469.0
+    ],
+    [
+      470.0,
+      469.5
+    ],
+    [
+      480.5,
+      225.0
+    ],
+    [
+      457.5,
+      91.0
+    ]
+  ],
+  "normalized_collider_polygon": [
+    [
+      0.9189,
+      0.916
+    ],
+    [
+      0.1201,
+      0.916
+    ],
+    [
+      0.1338,
+      0.7598
+    ],
+    [
+      0.0654,
+      0.6172
+    ],
+    [
+      0.0576,
+      0.4316
+    ],
+    [
+      0.0889,
+      0.2988
+    ],
+    [
+      0.1719,
+      0.1885
+    ],
+    [
+      0.4336,
+      0.0791
+    ],
+    [
+      0.6328,
+      0.1006
+    ],
+    [
+      0.748,
+      0.165
+    ],
+    [
+      0.8379,
+      0.1396
+    ],
+    [
+      0.8857,
+      0.166
+    ],
+    [
+      0.9131,
+      0.2695
+    ],
+    [
+      0.874,
+      0.3223
+    ],
+    [
+      0.9385,
+      0.4395
+    ],
+    [
+      0.8916,
+      0.5547
+    ]
+  ],
+  "normalized_convex_hull": [
+    [
+      0.4336,
+      0.0791
+    ],
+    [
+      0.2168,
+      0.1553
+    ],
+    [
+      0.0889,
+      0.2988
+    ],
+    [
+      0.0576,
+      0.5605
+    ],
+    [
+      0.1201,
+      0.916
+    ],
+    [
+      0.918,
+      0.917
+    ],
+    [
+      0.9385,
+      0.4395
+    ],
+    [
+      0.8936,
+      0.1777
+    ]
+  ],
+  "bounds": [
+    30,
+    41,
+    451,
+    431
+  ],
+  "center": [
+    255.5,
+    256.5
+  ],
+  "metrics": {
+    "quantized_ssim": 0.8733,
+    "input_ssim": 0.845,
+    "silhouette_iou": 0.9881,
+    "node_reduction_pct": 96.1,
+    "file_size_reduction_pct": 89.3,
+    "cropped_raster_png_kb": 204.69,
+    "size_vs_raster_reduction_pct": 75.0,
+    "renderer": "cairosvg",
+    "nodes_before": 41276,
+    "nodes_after": 1622
+  },
+  "processing": {
+    "max_colors": 6,
+    "actual_colors": 6,
+    "color_merge_delta_e": 6.0,
+    "simplify_tolerance": 1.5,
+    "work_size": 512,
+    "background": {
+      "mode": "opaque",
+      "bg_tol": 0.085,
+      "transparent_share": 0.0,
+      "bg_color": [
+        229,
+        229,
+        229
+      ],
+      "foreground_share": 0.73218505859375
+    },
+    "min_region_px": 37
+  },
+  "context": {
+    "prompt": "round wooden shield with iron rim and red emblem, front view, flat vector game icon",
+    "full_prompt": "round wooden shield with iron rim and red emblem, front view, flat vector game icon, flat vector game icon, bold clean shapes, limited flat color palette, crisp edges, centered, isolated on plain solid white background, no text, no watermark, no drop shadow",
+    "seed": 7,
+    "steps": 5,
+    "guidance_scale": 1.0,
+    "size": 640,
+    "used_controlnet": false,
+    "controlnet_scale": null,
+    "pipeline_mode": "text",
+    "base_model": "stabilityai/stable-diffusion-xl-base-1.0",
+    "lcm_lora": "latent-consistency/lcm-lora-sdxl",
+    "controlnet_model": null,
+    "style_lora": "outputs/lora_flat_icons",
+    "style_scale": 0.8,
+    "elapsed_s": 8.65,
+    "peak_vram_gb": 5.37,
+    "gpu": "Tesla T4"
+  }
+}
