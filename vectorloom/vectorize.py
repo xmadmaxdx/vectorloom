@@ -109,25 +109,38 @@ def rasterize_layers(shapes, size, bg_rgb=(255, 255, 255), ss=2):
     return canvas.resize((size, size), Image.Resampling.LANCZOS)
 
 
-def rasterize_svg(svg_text, size, shapes=None, bg_rgb=(255, 255, 255)):
-    try:
-        import cairosvg
+_CAIRO_AVAILABLE = None
 
-        bg = None
-        if bg_rgb is not None:
-            bg = "#{:02x}{:02x}{:02x}".format(*[int(c) for c in bg_rgb])
-        png = cairosvg.svg2png(
-            bytestring=svg_text.encode("utf-8"),
-            output_width=size,
-            output_height=size,
-            background_color=bg,
-        )
-        mode = "RGB" if bg_rgb is not None else "RGBA"
-        return Image.open(io.BytesIO(png)).convert(mode), "cairosvg"
-    except Exception:
-        if shapes is None:
-            raise
-        return rasterize_layers(shapes, size, bg_rgb=bg_rgb or (255, 255, 255)), "polygon_fallback"
+
+def rasterize_svg(svg_text, size, shapes=None, bg_rgb=(255, 255, 255)):
+    global _CAIRO_AVAILABLE
+    if _CAIRO_AVAILABLE is None:
+        try:
+            import cairosvg
+
+            _CAIRO_AVAILABLE = True
+        except Exception:
+            _CAIRO_AVAILABLE = False
+    if _CAIRO_AVAILABLE:
+        try:
+            import cairosvg
+
+            bg = None
+            if bg_rgb is not None:
+                bg = "#{:02x}{:02x}{:02x}".format(*[int(c) for c in bg_rgb])
+            png = cairosvg.svg2png(
+                bytestring=svg_text.encode("utf-8"),
+                output_width=size,
+                output_height=size,
+                background_color=bg,
+            )
+            mode = "RGB" if bg_rgb is not None else "RGBA"
+            return Image.open(io.BytesIO(png)).convert(mode), "cairosvg"
+        except Exception:
+            pass
+    if shapes is None:
+        raise RuntimeError("SVG renderer unavailable and no shapes passed for fallback")
+    return rasterize_layers(shapes, size, bg_rgb=bg_rgb or (255, 255, 255)), "polygon_fallback"
 
 
 def ssim_rgb(a, b, sigma=1.5):

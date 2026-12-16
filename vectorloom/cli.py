@@ -1,7 +1,6 @@
 """Command line entry point: vectorize one image or run the built-in demo."""
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
