@@ -72,7 +72,7 @@ Expected: `Tesla T4, 15360 MiB` and `cuda available: True`. If it says no GPU, d
 
 ```python
 %cd /content/vectorloom
-!pip install -q -r requirements-colab.txt
+%pip install -q -r requirements-colab.txt
 print("deps installed")
 ```
 
@@ -371,5 +371,5 @@ print("copied outputs to", dst)
 - **CUDA out of memory in Step 11 (LoRA training)**: restart the runtime, run Steps 0-3 only, then run Steps 10-11 before generating any image. Lower `resolution=448` (or `384`) and `max_steps=250`, `rank=4`.
 - **`vectorloom.zip` not found**: upload it with the Files panel into `/content`, not into Drive unless you mount Drive.
 - **Pip asks for a runtime restart**: click Restart, rerun Step 0 (unzip is safe to repeat), then continue with Step 3.
-- **`renderer: polygon_fallback` in metrics**: CairoSVG did not load in this session; the internal polygon renderer is used for preview and SSIM. The SVG output is unchanged. You can try `!pip install -q cairosvg` and rerun the vectorize cell.
+- **`renderer: polygon_fallback` in metrics**: CairoSVG did not load in this session; the internal polygon renderer is used for preview and SSIM. The SVG output is unchanged. You can try `%pip install -q cairosvg` and rerun the vectorize cell.
 - **SVG opens in a browser but some editor complains**: the file is standard SVG 1.1 with `fill-rule="evenodd"` paths and no external references.

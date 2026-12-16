@@ -137,7 +137,6 @@ class AssetGenerator:
         pipe.vae.to(dtype=torch.float32)
         if self.attention_slicing:
             pipe.enable_attention_slicing()
-        pipe.enable_vae_slicing()
         if self.low_vram:
             pipe.enable_model_cpu_offload()
         else:
