@@ -1,8 +1,8 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.pytest_cache/
 outputs/
-colab_outputs/
 *.zip
 .DS_Store
 data/
