@@ -53,7 +53,6 @@ def build_dashboard(
     seam = widgets.FloatSlider(value=seam_stroke, min=0.0, max=1.5, step=0.1, description="Seam", continuous_update=False)
     keep_bg = widgets.Checkbox(value=False, description="Keep background")
     show_hitbox = widgets.Checkbox(value=True, description="Collider overlay")
-    note = widgets.HTML(value="")
     out = widgets.Output()
     save_btn = widgets.Button(description="Save output", button_style="success", icon="save")
     reroll = None
@@ -139,7 +138,6 @@ def build_dashboard(
     buttons = [save_btn] + ([reroll] if reroll is not None else [])
     box = widgets.VBox(
         [
-            note,
             widgets.HBox([colors, smooth]),
             widgets.HBox([bgcut, seam]),
             widgets.HBox([keep_bg, show_hitbox] + buttons),

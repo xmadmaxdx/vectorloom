@@ -108,3 +108,18 @@ def test_full_sample_pipeline(tmp_path):
         assert Path(saved[key]).exists()
     assert (tmp_path / "out" / "dense_baseline.svg").exists()
     assert r["svg_bytes"] < r["raw_svg_bytes"]
+
+
+def test_tiny_speckle_is_merged_into_neighbour():
+    from vectorloom.palette import quantize_foreground
+
+    rgb = np.ones((128, 128, 3), dtype=np.float32)
+    fg = np.zeros((128, 128), dtype=bool)
+    rgb[30:100, 30:100] = (0.82, 0.18, 0.2)
+    fg[30:100, 30:100] = True
+    rgb[60:63, 60:63] = (0.15, 0.3, 0.9)
+    palette, labels, info = quantize_foreground(rgb, fg, max_colors=4, min_region_pct=0.01, seed=0)
+    assert len(palette) == 1
+    assert palette[0]["rgb"][0] > 150
+    assert np.all(labels[fg] == 0)
+    assert info["min_region_px"] > 9

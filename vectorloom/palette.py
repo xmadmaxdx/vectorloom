@@ -212,27 +212,37 @@ def quantize_foreground(
                 continue
             sizes = ndimage.sum(labels == c, comp, index=np.arange(1, n + 1))
             small_ids = np.nonzero(sizes < min_area)[0] + 1
+            if len(small_ids) == 0:
+                continue
+            boxes = ndimage.find_objects(comp)
             for cid in small_ids:
-                region = comp == cid
+                sl = boxes[cid - 1]
+                if sl is None:
+                    continue
+                y0, y1 = max(0, sl[0].start - 1), min(h, sl[0].stop + 1)
+                x0, x1 = max(0, sl[1].start - 1), min(w, sl[1].stop + 1)
+                region = comp[y0:y1, x0:x1] == cid
+                local_labels = labels[y0:y1, x0:x1]
                 dil = ndimage.binary_dilation(region, structure=EIGHT)
-                edge_labels = labels[dil & fg]
+                edge_labels = local_labels[dil & ~region]
                 edge_labels = edge_labels[edge_labels != c]
                 if len(edge_labels) == 0:
-                    labels[region] = -1
+                    local_labels[region] = -1
                     changed = True
                     continue
                 vals, cnts = np.unique(edge_labels, return_counts=True)
                 target = int(vals[np.argmax(cnts)])
-                labels[region] = target
+                local_labels[region] = target
                 changed = True
         if not changed:
             break
-    used = sorted(int(v) for v in np.unique(labels[fg]))
+    used = sorted(int(v) for v in np.unique(labels[labels >= 0]))
     remap = {old: new for new, old in enumerate(used)}
     new_labels = np.full_like(labels, -1)
     for old, new in remap.items():
         new_labels[labels == old] = new
     labels = new_labels
+    remaining = int(np.sum(labels >= 0))
     palette = []
     for new in range(len(used)):
         members = pixels[labels[ys, xs] == new]
@@ -247,7 +257,7 @@ def quantize_foreground(
                 "hex": "#{:02X}{:02X}{:02X}".format(*rgb_i),
                 "lab": [float(v) for v in lab],
                 "area_px": int(len(members)),
-                "area_share": float(len(members) / max(1, len(xs))),
+                "area_share": float(len(members) / max(1, remaining)),
             }
         )
     info["actual_colors"] = len(palette)
