@@ -1,0 +1,414 @@
+{
+  "asset_name": "health_potion",
+  "viewBox": [
+    0,
+    0,
+    512,
+    512
+  ],
+  "svg_stats": {
+    "layers": 6,
+    "paths": 9,
+    "anchor_nodes": 231,
+    "control_points": 440,
+    "file_size_kb": 9.17,
+    "file_size_bytes": 9394,
+    "raw_dense_nodes": 7790,
+    "raw_dense_file_size_kb": 92.01
+  },
+  "palette": [
+    {
+      "hex": "#DE5048",
+      "rgb": [
+        222,
+        80,
+        72
+      ],
+      "role": "shadow",
+      "area_share": 0.2914,
+      "boundary_share": 0.0
+    },
+    {
+      "hex": "#F07A6C",
+      "rgb": [
+        240,
+        122,
+        108
+      ],
+      "role": "base",
+      "area_share": 0.1884,
+      "boundary_share": 0.0
+    },
+    {
+      "hex": "#C68B59",
+      "rgb": [
+        198,
+        139,
+        89
+      ],
+      "role": "base",
+      "area_share": 0.1018,
+      "boundary_share": 0.172
+    },
+    {
+      "hex": "#ACDEE0",
+      "rgb": [
+        172,
+        222,
+        224
+      ],
+      "role": "highlight",
+      "area_share": 0.1533,
+      "boundary_share": 0.0
+    },
+    {
+      "hex": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "role": "highlight",
+      "area_share": 0.028,
+      "boundary_share": 0.0321
+    },
+    {
+      "hex": "#1E1A2E",
+      "rgb": [
+        30,
+        26,
+        46
+      ],
+      "role": "outline",
+      "area_share": 0.2371,
+      "boundary_share": 0.7958
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer-shadow-1",
+      "role": "shadow",
+      "color": "#DE5048",
+      "rgb": [
+        222,
+        80,
+        72
+      ],
+      "area_share": 0.2914,
+      "paths": 1,
+      "anchor_nodes": 32,
+      "control_points": 64
+    },
+    {
+      "id": "layer-base-1",
+      "role": "base",
+      "color": "#F07A6C",
+      "rgb": [
+        240,
+        122,
+        108
+      ],
+      "area_share": 0.1884,
+      "paths": 1,
+      "anchor_nodes": 17,
+      "control_points": 34
+    },
+    {
+      "id": "layer-base-2",
+      "role": "base",
+      "color": "#C68B59",
+      "rgb": [
+        198,
+        139,
+        89
+      ],
+      "area_share": 0.1018,
+      "paths": 1,
+      "anchor_nodes": 12,
+      "control_points": 22
+    },
+    {
+      "id": "layer-highlight-1",
+      "role": "highlight",
+      "color": "#ACDEE0",
+      "rgb": [
+        172,
+        222,
+        224
+      ],
+      "area_share": 0.1533,
+      "paths": 2,
+      "anchor_nodes": 72,
+      "control_points": 138
+    },
+    {
+      "id": "layer-highlight-2",
+      "role": "highlight",
+      "color": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "area_share": 0.028,
+      "paths": 3,
+      "anchor_nodes": 26,
+      "control_points": 50
+    },
+    {
+      "id": "layer-outline",
+      "role": "outline",
+      "color": "#1E1A2E",
+      "rgb": [
+        30,
+        26,
+        46
+      ],
+      "area_share": 0.2371,
+      "paths": 1,
+      "anchor_nodes": 72,
+      "control_points": 132
+    }
+  ],
+  "collider_polygon": [
+    [
+      267.0,
+      480.5
+    ],
+    [
+      147.0,
+      446.5
+    ],
+    [
+      106.5,
+      405.0
+    ],
+    [
+      79.5,
+      337.0
+    ],
+    [
+      104.5,
+      227.0
+    ],
+    [
+      154.0,
+      177.5
+    ],
+    [
+      210.5,
+      153.0
+    ],
+    [
+      194.5,
+      44.0
+    ],
+    [
+      224.0,
+      30.5
+    ],
+    [
+      315.5,
+      43.0
+    ],
+    [
+      299.5,
+      153.0
+    ],
+    [
+      391.5,
+      208.0
+    ],
+    [
+      430.5,
+      290.0
+    ],
+    [
+      425.5,
+      360.0
+    ],
+    [
+      392.5,
+      419.0
+    ],
+    [
+      334.0,
+      463.5
+    ]
+  ],
+  "convex_hull": [
+    [
+      315.5,
+      43.0
+    ],
+    [
+      194.5,
+      44.0
+    ],
+    [
+      90.5,
+      253.0
+    ],
+    [
+      79.5,
+      337.0
+    ],
+    [
+      147.0,
+      446.5
+    ],
+    [
+      282.0,
+      479.5
+    ],
+    [
+      402.5,
+      407.0
+    ],
+    [
+      430.5,
+      290.0
+    ]
+  ],
+  "normalized_collider_polygon": [
+    [
+      0.5215,
+      0.9385
+    ],
+    [
+      0.2871,
+      0.8721
+    ],
+    [
+      0.208,
+      0.791
+    ],
+    [
+      0.1553,
+      0.6582
+    ],
+    [
+      0.2041,
+      0.4434
+    ],
+    [
+      0.3008,
+      0.3467
+    ],
+    [
+      0.4111,
+      0.2988
+    ],
+    [
+      0.3799,
+      0.0859
+    ],
+    [
+      0.4375,
+      0.0596
+    ],
+    [
+      0.6162,
+      0.084
+    ],
+    [
+      0.585,
+      0.2988
+    ],
+    [
+      0.7646,
+      0.4062
+    ],
+    [
+      0.8408,
+      0.5664
+    ],
+    [
+      0.8311,
+      0.7031
+    ],
+    [
+      0.7666,
+      0.8184
+    ],
+    [
+      0.6523,
+      0.9053
+    ]
+  ],
+  "normalized_convex_hull": [
+    [
+      0.6162,
+      0.084
+    ],
+    [
+      0.3799,
+      0.0859
+    ],
+    [
+      0.1768,
+      0.4941
+    ],
+    [
+      0.1553,
+      0.6582
+    ],
+    [
+      0.2871,
+      0.8721
+    ],
+    [
+      0.5508,
+      0.9365
+    ],
+    [
+      0.7861,
+      0.7949
+    ],
+    [
+      0.8408,
+      0.5664
+    ]
+  ],
+  "bounds": [
+    79,
+    30,
+    353,
+    451
+  ],
+  "center": [
+    255.5,
+    255.5
+  ],
+  "metrics": {
+    "quantized_ssim": 0.9537,
+    "input_ssim": 0.9482,
+    "silhouette_iou": 0.9896,
+    "node_reduction_pct": 97.0,
+    "file_size_reduction_pct": 90.0,
+    "cropped_raster_png_kb": 42.64,
+    "size_vs_raster_reduction_pct": 78.5,
+    "renderer": "polygon_fallback",
+    "nodes_before": 7790,
+    "nodes_after": 231
+  },
+  "processing": {
+    "max_colors": 6,
+    "actual_colors": 6,
+    "color_merge_delta_e": 6.0,
+    "simplify_tolerance": 1.5,
+    "work_size": 512,
+    "background": {
+      "mode": "opaque",
+      "bg_tol": 0.085,
+      "transparent_share": 0.0,
+      "bg_color": [
+        250,
+        248,
+        243
+      ],
+      "foreground_share": 0.2498135036892361
+    },
+    "min_region_px": 37
+  }
+}
