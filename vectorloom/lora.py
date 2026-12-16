@@ -14,6 +14,7 @@ from PIL import Image
 from .generation import BASE_MODEL, STYLE_SUFFIX
 
 DATASET_NAME = "xingxm/SVGX-Core-250k"
+PARQUET_FALLBACK = "https://huggingface.co/datasets/xingxm/SVGX-Core-250k/resolve/refs%2Fconvert%2Fparquet/default/train/0000.parquet"
 TARGET_MODULES = ["to_k", "to_q", "to_v", "to_out.0"]
 
 
@@ -33,6 +34,50 @@ def _pad_square_white(img, resolution):
     return sq
 
 
+def _image_from_value(value):
+    import io
+
+    if value is None:
+        return None
+    if isinstance(value, Image.Image):
+        return value
+    if isinstance(value, dict) and value.get("bytes"):
+        return Image.open(io.BytesIO(value["bytes"]))
+    if isinstance(value, (bytes, bytearray)):
+        return Image.open(io.BytesIO(value))
+    return None
+
+
+def _collect_from_stream(stream, icons_dir, num_samples, resolution, seed, style_suffix):
+    if hasattr(stream, "shuffle"):
+        stream = stream.shuffle(seed=seed, buffer_size=max(500, num_samples * 2))
+    rows = []
+    for row in stream.take(num_samples):
+        img = _image_from_value(row.get("image"))
+        if img is None:
+            continue
+        img.load()
+        if min(img.size) < 64:
+            continue
+        caption = (row.get("name") or row.get("qwen_caption") or row.get("blip_caption") or "game icon").strip()
+        caption = " ".join(str(caption).split())[:160]
+        prompt = f"{caption}, {style_suffix}"
+        fname = f"icon_{len(rows):04d}.png"
+        _pad_square_white(img, resolution).save(icons_dir / fname)
+        rows.append(
+            {
+                "file": fname,
+                "caption": caption,
+                "prompt": prompt,
+                "source": str(row.get("source") or ""),
+                "svg_path": str(row.get("svg_path") or ""),
+            }
+        )
+        if len(rows) % 50 == 0:
+            print(f"collected {len(rows)}/{num_samples} icons")
+    return rows
+
+
 def collect_icon_dataset(
     out_dir,
     dataset_name=DATASET_NAME,
@@ -46,42 +91,28 @@ def collect_icon_dataset(
     out = Path(out_dir)
     icons_dir = out / "icons"
     icons_dir.mkdir(parents=True, exist_ok=True)
-    stream = load_dataset(dataset_name, split="train", streaming=True)
-    stream = stream.shuffle(seed=seed, buffer_size=max(500, num_samples * 2))
+    for old in icons_dir.glob("icon_*.png"):
+        old.unlink()
+    sources = [("hub", None)]
+    if dataset_name == DATASET_NAME:
+        sources.append(("parquet", [PARQUET_FALLBACK]))
+    last_error = None
     rows = []
-    for row in stream.take(num_samples):
-        img = row.get("image")
-        if img is None:
-            continue
-        if not isinstance(img, Image.Image):
-            if isinstance(img, dict) and img.get("bytes"):
-                import io
-
-                img = Image.open(io.BytesIO(img["bytes"]))
+    for kind, files in sources:
+        try:
+            if kind == "parquet":
+                stream = load_dataset("parquet", data_files=files, split="train", streaming=True)
             else:
-                continue
-        img.load()
-        if min(img.size) < 64:
-            continue
-        caption = (row.get("name") or row.get("qwen_caption") or row.get("blip_caption") or "game icon").strip()
-        caption = " ".join(str(caption).split())[:160]
-        prompt = f"{caption}, {style_suffix}"
-        idx = len(rows)
-        fname = f"icon_{idx:04d}.png"
-        _pad_square_white(img, resolution).save(icons_dir / fname)
-        rows.append(
-            {
-                "file": fname,
-                "caption": caption,
-                "prompt": prompt,
-                "source": str(row.get("source") or ""),
-                "svg_path": str(row.get("svg_path") or ""),
-            }
-        )
-        if len(rows) % 50 == 0:
-            print(f"collected {len(rows)}/{num_samples} icons")
+                stream = load_dataset(dataset_name, split="train", streaming=True)
+            rows = _collect_from_stream(stream, icons_dir, num_samples, resolution, seed, style_suffix)
+            if rows:
+                break
+        except Exception as exc:
+            last_error = exc
+            print(f"dataset source '{kind}' failed: {type(exc).__name__}: {str(exc)[:160]}")
+            rows = []
     if not rows:
-        raise RuntimeError("Dataset returned no usable images.")
+        raise RuntimeError(f"Dataset returned no usable images. Last error: {last_error}")
     (out / "prompts.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
     return rows
 
