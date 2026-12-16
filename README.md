@@ -118,18 +118,18 @@ SVG shape (shortened from `examples/sample_output/asset.svg`):
   "asset_name": "health_potion",
   "viewBox": [0, 0, 512, 512],
   "svg_stats": {
-    "layers": 6, "paths": 9, "anchor_nodes": 231, "control_points": 440,
-    "file_size_kb": 9.17, "raw_dense_nodes": 7790, "raw_dense_file_size_kb": 92.01
+    "layers": 6, "paths": 9, "anchor_nodes": 232, "control_points": 444,
+    "file_size_kb": 9.24, "raw_dense_nodes": 7782, "raw_dense_file_size_kb": 91.92
   },
-  "palette": [{"hex": "#DE5048", "role": "shadow", "area_share": 0.2914}],
+  "palette": [{"hex": "#DE5048", "role": "shadow", "area_share": 0.2925}],
   "layers": [{"id": "layer-shadow-1", "role": "shadow", "color": "#DE5048", "paths": 1, "anchor_nodes": 32}],
   "collider_polygon": [[x, y], "..."],
   "convex_hull": [[x, y], "..."],
   "normalized_collider_polygon": [[0.15, 0.77], "..."],
-  "bounds": [79, 30, 353, 451],
-  "center": [255.5, 255.5],
+  "bounds": [80, 30, 352, 451],
+  "center": [256.0, 255.5],
   "metrics": {
-    "quantized_ssim": 0.9537, "input_ssim": 0.9482, "silhouette_iou": 0.9896,
+    "quantized_ssim": 0.9533, "input_ssim": 0.9546, "silhouette_iou": 0.9893,
     "node_reduction_pct": 97.0, "file_size_reduction_pct": 90.0, "renderer": "polygon_fallback"
   }
 }
@@ -146,12 +146,12 @@ Environment: Windows laptop, CPU only, Python 3.14. CairoSVG was not available t
 | Metric | Value |
 |---|---|
 | Layers / paths | 6 / 9 |
-| Anchor nodes (dense trace -> fitted) | 7790 -> 231 (**97.0% fewer**) |
-| SVG size (dense baseline -> final) | 92.01 KB -> 9.17 KB (**90.0% smaller**) |
-| Cropped raster PNG -> SVG | 42.64 KB -> 9.17 KB (**78.5% smaller**) |
-| SSIM vs flat quantized raster | 0.9537 |
-| SSIM vs cropped input | 0.9482 |
-| Silhouette IoU | 0.9896 |
+| Anchor nodes (dense trace -> fitted) | 7782 -> 232 (**97.0% fewer**) |
+| SVG size (dense baseline -> final) | 91.92 KB -> 9.24 KB (**90.0% smaller**) |
+| Cropped raster PNG -> SVG | 42.64 KB -> 9.24 KB (**78.3% smaller**) |
+| SSIM vs flat quantized raster | 0.9533 |
+| SSIM vs cropped input | 0.9546 |
+| Silhouette IoU | 0.9893 |
 | Collider points | 16 polygon, 8 convex hull |
 
 Metric definitions:
@@ -170,7 +170,7 @@ These numbers are for the procedural sample icon, not for an SDXL image. Your di
 
 Tested in this build environment:
 
-- `python -m pytest -q` -> **11 passed** (geometry, Bezier fit, collider limits, background removal, alpha icons, full sample pipeline, SVG XML checks, export, sketch preprocessing, LoRA image padding).
+- `python -m pytest -q` -> **12 passed** (geometry, Bezier fit, collider limits, background removal, alpha icons, speckle merging, full sample pipeline, SVG XML checks, export, sketch preprocessing, LoRA image padding).
 - CPU pipeline on `examples/sample_potion.png` end to end; committed outputs in `examples/sample_output/`.
 - Model IDs, files and dataset fields checked against the Hugging Face API on 2026-12-16:
   - `stabilityai/stable-diffusion-xl-base-1.0` (OpenRAIL++, public, fp16 variant files exist)
