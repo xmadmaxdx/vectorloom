@@ -44,3 +44,15 @@ def test_prepare_sketch_transparent_png():
     arr = np.asarray(out.convert("L"))
     assert float((arr > 200).mean()) > 0.7
     assert float((arr < 100).mean()) > 0.02
+
+
+def test_pad_square_white_flattens_alpha():
+    from vectorloom.lora import _pad_square_white
+
+    img = Image.new("RGBA", (120, 60), (0, 0, 0, 0))
+    ImageDraw.Draw(img).rectangle([30, 10, 90, 50], fill=(200, 30, 40, 255))
+    out = _pad_square_white(img, 128)
+    assert out.size == (128, 128)
+    assert out.mode == "RGB"
+    assert out.getpixel((0, 0)) == (255, 255, 255)
+    assert out.getpixel((64, 64))[0] > 150
