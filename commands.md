@@ -319,7 +319,7 @@ display(SVG(lora_vec["svg"].split("?>", 1)[-1].strip()))
 
 ---
 
-## Part C - benchmark + final download
+## Part C - benchmark, prompt gallery + final download
 
 ### Step 14 - run the mini benchmark (6 prompts, about 1-2 minutes)
 
@@ -353,6 +353,8 @@ Results are saved to `outputs/benchmark/benchmark_results.csv`, `benchmark_resul
 
 ### Step 15 - zip and download everything
 
+If you want the Step 16 gallery in the zip, run Step 16 first and then run this zip cell again.
+
 ```python
 %cd /content/vectorloom
 import os, shutil
@@ -373,6 +375,43 @@ os.makedirs(dst, exist_ok=True)
 shutil.copytree("/content/vectorloom/outputs", dst, dirs_exist_ok=True)
 print("copied outputs to", dst)
 ```
+
+### Step 16 - all prompt examples with the trained model (gallery)
+
+Runs all 10 simple example prompts in `vectorloom/gallery.py`. If `outputs/lora_flat_icons/pytorch_lora_weights.safetensors` exists, it uses that trained style LoRA. If not, it uses the base model + LCM-LoRA. Each icon is saved to `outputs/gallery/<name>/` with SVG, hitbox JSON, preview and generated PNG. The preview grid is `outputs/gallery/gallery_preview.png`.
+
+```python
+%cd /content/vectorloom
+import os, sys
+if os.getcwd() not in sys.path:
+    sys.path.insert(0, os.getcwd())
+from pathlib import Path
+from vectorloom.generation import AssetGenerator
+from vectorloom.gallery import EXAMPLE_PROMPTS, run_gallery
+lora_dir = Path("outputs/lora_flat_icons")
+style_lora = None
+if (lora_dir / "pytorch_lora_weights.safetensors").is_file():
+    style_lora = str(lora_dir)
+elif globals().get("STYLE_LORA") and Path(STYLE_LORA).exists():
+    style_lora = STYLE_LORA
+print("trained lora:", style_lora or "NONE (base model + LCM-LoRA)")
+gen = AssetGenerator(style_lora=style_lora, style_scale=0.8, low_vram=True, attention_slicing=True, verbose=True)
+gallery = run_gallery(
+    gen,
+    out_dir="outputs/gallery",
+    seed=globals().get("SEED", 7),
+    max_colors=globals().get("MAX_COLORS", 6),
+    simplify_tolerance=globals().get("SIMPLIFY_TOLERANCE", 1.5),
+    size=globals().get("IMAGE_SIZE", 768),
+    steps=globals().get("STEPS", 4),
+    guidance_scale=globals().get("GUIDANCE", 1.0),
+)
+print("gallery folder:", gallery["out_dir"])
+from IPython.display import Image, display
+display(Image(filename=str(gallery["preview_path"])))
+```
+
+Expected: 10 prompt examples run one by one, `outputs/gallery/gallery_preview.png` shows the full grid, and `gallery_results.csv`, `gallery_results.json`, `gallery_summary.json` are written. Use `EXAMPLE_PROMPTS` in `vectorloom/gallery.py` to edit or add prompts. Run Step 15 again to zip and download the gallery too.
 
 ---
 

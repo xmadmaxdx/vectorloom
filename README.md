@@ -52,6 +52,7 @@ Everything is implemented in this repo. It is not a wrapper around one API call:
 | LoRA training (GPU) | `vectorloom/lora.py` | streaming icon dataset, cached VAE latents + cached CLIP embeddings, fp32 SDXL UNet LoRA training with gradient checkpointing and AdamW, diffusers-format LoRA save |
 | Colab UI | `vectorloom/dashboard.py` | ipywidgets sliders (colors, smoothness, background cut, seam), collider toggle, new-seed button, save button |
 | Benchmark | `vectorloom/benchmark.py` | runs 6 prompts on your own T4, writes CSV/JSON summary and per-asset folders |
+| Prompt gallery | `vectorloom/gallery.py` | runs 10 simple example prompts, uses the trained LoRA if present, writes SVG/JSON/preview per icon plus a contact sheet |
 | Run book | `commands.md` | one Colab cell per step, from git clone to download, plus troubleshooting |
 
 ---
@@ -142,6 +143,8 @@ SVG shape (shortened from `examples/sample_output/asset.svg`):
 
 `normalized_*` coordinates are divided by the viewBox size, ready for engines that work in 0-1 space.
 
+`outputs/gallery/` (Step 16) keeps one folder per example prompt, plus `gallery_preview.png`, `gallery_results.csv`, `gallery_results.json`, and `gallery_summary.json`.
+
 ---
 
 ## Measured on the bundled sample
@@ -176,7 +179,7 @@ These numbers are for the procedural sample icon, not for an SDXL image. Your di
 Tested in this build environment:
 
 - Public repo pushed with full commit history: https://github.com/xmadmaxdx/vectorloom (branch `main`).
-- `python -m pytest -q` -> **12 passed** (geometry, Bezier fit, collider limits, background removal, alpha icons, speckle merging, full sample pipeline, SVG XML checks, export, sketch preprocessing, LoRA image padding).
+- `python -m pytest -q` -> **14 passed** (geometry, Bezier fit, collider limits, background removal, alpha icons, speckle merging, full sample pipeline, SVG XML checks, export, sketch preprocessing, LoRA image padding, prompt gallery).
 - CPU pipeline on `examples/sample_potion.png` end to end; committed outputs in `examples/sample_output/`.
 - Model IDs, files and dataset fields checked against the Hugging Face API on 2026-12-16:
   - `stabilityai/stable-diffusion-xl-base-1.0` (OpenRAIL++, public, fp16 variant files exist)
@@ -239,6 +242,7 @@ vectorloom/
     lora.py
     dashboard.py
     benchmark.py
+    gallery.py
   examples/
     make_sample.py            procedural potion drawing
     sample_potion.png
@@ -259,6 +263,7 @@ vectorloom/
 5. Run Step 9: move the **Smooth** slider down and up, toggle the collider overlay, hit **New seed**.
 6. Optional Part B: show the LoRA loss curve and the same prompt/seed before vs after.
 7. Run Step 14: show the benchmark table from your own T4 run and explain what each metric means.
-8. Be ready to explain the two honest limitations: heuristic role layers (not semantic parts) and small LoRA training budget.
+8. Run Step 16: show the full prompt gallery contact sheet made with your trained LoRA.
+9. Be ready to explain the two honest limitations: heuristic role layers (not semantic parts) and small LoRA training budget.
 
 Future work that would fit the same pipeline: semantic part layers (SAM 2 or part-aware segmentation), multi-object prompt layout, direct SVG editors, and Unity/Godot importers for `hitbox.json`.
