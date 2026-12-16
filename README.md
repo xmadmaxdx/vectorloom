@@ -72,7 +72,7 @@ python -m vectorloom.cli demo --out outputs/demo_potion --colors 6 --tolerance 1
 python -m vectorloom.cli vectorize --input examples/sample_potion.png --out outputs/my_icon --colors 6 --tolerance 1.5
 ```
 
-`train-lora` and diffusion generation are Colab/GPU-only; they are imported lazily so the CPU pipeline works without PyTorch.
+Diffusion generation (`vectorloom.generation.AssetGenerator`) and LoRA training (`vectorloom.lora.train_style_lora`) are Colab/GPU-only; they are imported lazily so the CPU pipeline works without PyTorch.
 
 ---
 
