@@ -15,7 +15,7 @@ Public repo: **https://github.com/xmadmaxdx/vectorloom**
 3. Copy one cell at a time from below, paste it into Colab, and press Shift+Enter. Wait for it to finish before the next one.
 4. Step 0 clones the public repo into `/content/vectorloom`. No zip upload is needed.
 
-If Colab disconnects, the `/content` disk resets. Rerun Step 0 (it clones or pulls the latest code) and continue. Hugging Face model downloads cache again, so the first model load repeats.
+If Colab disconnects or crashes, the `/content` disk resets. Rerun Step 0 (it clones or pulls the latest code), then Step 1, Step 2 (if packages are gone), and Step 4. If you trained the LoRA, run **Step 11B** to restore it from Google Drive, then continue with Step 12 or later. Hugging Face model downloads cache again, so the first model load repeats.
 
 ---
 
@@ -278,6 +278,55 @@ print("final loss:", lora_meta["final_loss"], "| minutes:", lora_meta["elapsed_m
 
 Expected: step logs with falling loss, then `pytorch_lora_weights.safetensors` and `training_meta.json` in `outputs/lora_flat_icons/`.
 
+### Step 11A - backup the trained LoRA to Google Drive
+
+Run this right after Step 11. It copies the LoRA folder to `/content/drive/MyDrive/vectorloom_backup/lora_flat_icons`. Allow the Drive permission popup if Colab asks.
+
+```python
+%cd /content/vectorloom
+import shutil
+from pathlib import Path
+from google.colab import drive
+drive.mount("/content/drive")
+src = Path("outputs/lora_flat_icons")
+assert (src / "pytorch_lora_weights.safetensors").is_file(), "Train Step 11 first."
+dst = Path("/content/drive/MyDrive/vectorloom_backup/lora_flat_icons")
+if dst.exists():
+    shutil.rmtree(dst)
+dst.parent.mkdir(parents=True, exist_ok=True)
+shutil.copytree(src, dst)
+print("lora backup saved to:", dst)
+print("weights bytes:", (dst / "pytorch_lora_weights.safetensors").stat().st_size)
+```
+
+Expected: `lora backup saved to: /content/drive/MyDrive/vectorloom_backup/lora_flat_icons` and the weight file size in bytes.
+
+### Step 11B - restore the trained LoRA from Google Drive after a crash
+
+Use this after a Colab crash or runtime reset. Run Step 0, Step 1, Step 2 (if packages are gone), and Step 4 first. Then run this cell to copy the model back to `outputs/lora_flat_icons`. It also sets `STYLE_LORA` for later cells.
+
+```python
+%cd /content/vectorloom
+import os, sys, shutil
+if os.getcwd() not in sys.path:
+    sys.path.insert(0, os.getcwd())
+from pathlib import Path
+from google.colab import drive
+drive.mount("/content/drive")
+src = Path("/content/drive/MyDrive/vectorloom_backup/lora_flat_icons")
+assert (src / "pytorch_lora_weights.safetensors").is_file(), "No Drive backup found. Train Step 11 and run Step 11A first."
+dst = Path("outputs/lora_flat_icons")
+if dst.exists():
+    shutil.rmtree(dst)
+dst.parent.mkdir(parents=True, exist_ok=True)
+shutil.copytree(src, dst)
+STYLE_LORA = "outputs/lora_flat_icons"
+print("lora restored to:", dst)
+print("weights bytes:", (dst / "pytorch_lora_weights.safetensors").stat().st_size)
+```
+
+Expected: `lora restored to: outputs/lora_flat_icons` and the weight file size in bytes. Then continue with Step 12, Step 14, or Step 16.
+
 ### Step 12 - generate again with your LoRA (same prompt + seed as Part A)
 
 ```python
@@ -322,6 +371,8 @@ display(SVG(lora_vec["svg"].split("?>", 1)[-1].strip()))
 ## Part C - benchmark, prompt gallery + final download
 
 ### Step 14 - run the mini benchmark (6 prompts, about 1-2 minutes)
+
+After a Colab crash, run Step 0, Step 1, Step 2, Step 4, and Step 11B (restore LoRA) before this cell.
 
 ```python
 %cd /content/vectorloom
@@ -420,6 +471,7 @@ Expected: 10 prompt examples run one by one, `outputs/gallery/gallery_preview.pn
 - **No GPU / `cuda: False`**: Runtime -> Change runtime type -> T4 GPU -> Save. Free Colab gives a T4 only when one is available; try again later if it is busy.
 - **CUDA out of memory in Step 5 or Step 12**: rerun Step 0 to get the latest code (it casts weights to fp16 and uses CPU offload + attention slicing by default). Keep `GUIDANCE = 1.0`, `STEPS = 4`. If it still fails, set `IMAGE_SIZE = 640` (must be divisible by 8) and rerun Steps 4-5. With a sketch, keep `low_vram=True`; LoRA + sketch + SDXL is the heaviest combination. If the runtime already has a broken pipeline loaded, restart the runtime, rerun Step 0, then run Steps 1-5.
 - **CUDA out of memory in Step 11 (LoRA training)**: restart the runtime, run Steps 0-3 only, then run Steps 10-11 before generating any image. Lower `resolution=448` (or `384`) and `max_steps=250`, `rank=4`.
+- **Colab crashes or disconnects after training**: the LoRA is saved in Google Drive by Step 11A. After restart, run Step 0, Step 1, Step 2, Step 4, then **Step 11B** to restore it. Continue with Step 12, Step 14, or Step 16.
 - **`git clone` fails or repo not found**: check the Colab internet connection and open https://github.com/xmadmaxdx/vectorloom in a browser. If git is blocked, run the **Optional - download the project as a zip** cell, skip Step 0, and continue with Step 1.
 - **Pip asks for a runtime restart**: click Restart, rerun Step 0 (it clones or pulls the latest code), then continue with Step 3.
 - **Colab disconnected**: rerun Step 0. It clones the repo again or pulls the latest commits. Files in `/content/vectorloom/outputs` are lost unless you downloaded the zip or copied them to Drive.
