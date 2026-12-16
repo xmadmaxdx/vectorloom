@@ -85,6 +85,8 @@ If Colab shows a **Restart runtime** button or message, click it, then run Step 
 import os, sys
 if os.getcwd() not in sys.path:
     sys.path.insert(0, os.getcwd())
+import diffusers, transformers, peft, accelerate, datasets
+print("libs:", diffusers.__version__, "|", transformers.__version__, "|", peft.__version__)
 from vectorloom.vectorize import vectorize_file
 from vectorloom.export import save_asset, summary_lines
 sanity = vectorize_file("examples/sample_potion.png", asset_name="sanity_potion", max_colors=6, simplify_tolerance=1.5)
@@ -94,7 +96,7 @@ from IPython.display import display
 display(sanity["preview"])
 ```
 
-Expected: about 6 layers, node reduction above 90%, `SSIM(flat)` above 0.9, and a clean potion preview image. This proves the vectorizer works before touching the GPU.
+Expected: imported library versions, about 6 layers, node reduction above 90%, `SSIM(flat)` above 0.9, and a clean potion preview image. This proves the vectorizer works before touching the GPU. (Locally `renderer` in the metrics is `cairosvg` or `polygon_fallback`; both are valid.)
 
 ### Step 4 - set your prompt and parameters
 

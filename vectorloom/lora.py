@@ -101,7 +101,7 @@ def collect_icon_dataset(
     for kind, files in sources:
         try:
             if kind == "parquet":
-                stream = load_dataset("parquet", data_files=files, split="train", streaming=True)
+                stream = load_dataset("parquet", data_files={"train": files}, split="train", streaming=True)
             else:
                 stream = load_dataset(dataset_name, split="train", streaming=True)
             rows = _collect_from_stream(stream, icons_dir, num_samples, resolution, seed, style_suffix)
