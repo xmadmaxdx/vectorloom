@@ -133,7 +133,7 @@ class AssetGenerator:
         else:
             pipe = StableDiffusionXLPipeline.from_pretrained(self.base_model, **kwargs)
         pipe.scheduler = LCMScheduler.from_config(pipe.scheduler.config)
-        for name in ("unet", "controlnet", "text_encoder", "text_encoder_2"):
+        for name in ("unet", "controlnet", "vae", "text_encoder", "text_encoder_2"):
             module = getattr(pipe, name, None)
             if module is not None:
                 try:
@@ -143,7 +143,6 @@ class AssetGenerator:
                 if current is not None and current != dtype:
                     module.to(dtype)
         self._apply_loras(pipe)
-        pipe.vae.to(dtype=torch.float32)
         try:
             pipe.vae.enable_slicing()
         except AttributeError:
